@@ -179,7 +179,7 @@ penguins %>%
 
 
 # summarize ()
-penguins %>% 
+s_p <- penguins %>% 
     na.omit() %>% 
   summarize( #summarize to run summary stats 
   bill_length_mean = mean(bill_length_mm), #new column with mean value of bill length
@@ -203,15 +203,16 @@ penguins %>%
 
 # group_by() and summarize()
 
-penguins %>% 
+g_p <- penguins %>% 
     na.omit() %>% 
   group_by(species, year) %>% #grouping by two columns, species and year 
-  summarize( #summarize to run summary stats 
+  summarise( #summarize to run summary stats 
     bill_length_mean = mean(bill_length_mm), #new column with mean value of bill length
     bill_length_sd = sd(bill_length_mm), #new column with standard deviation value of bill length
     bill_depth_mean = mean(bill_depth_mm), #new column with mean value of bill depth
     bill_depth_sd = sd(bill_depth_mm) #new column with standard deviation value of bill depth
-  )
+  ) %>% 
+  mutate(year = as.factor(year))
 
 
 # TEST ####
@@ -228,3 +229,29 @@ starwars |>
 starwars |>
   rename("NAME" = name,
          ht = height)
+
+
+# ggplot example ####
+
+ggplot(s_p, aes(y = bill_depth_mean, x = bill_length_mean))+
+  geom_point(size = 9)+
+  theme_bw()+
+  theme(axis.text = element_text(size = 24),
+    axis.title = element_text(size = 24),
+    title = element_text(size = 30))+
+  labs(title = " Intercept of one point", 
+    x = "Mean bill length",
+    y = "Mean bill depth")
+
+g_p %>% 
+  rename(Year = year) %>% 
+ggplot(aes(y = species, x = bill_length_mean))+
+  geom_point(aes(shape = Year), size = 8)+
+  theme_bw()+
+  theme(axis.text = element_text(size = 24),
+    axis.title = element_text(size = 24),
+    title = element_text(size = 30),
+    legend.text = element_text(size = 18))+
+  labs(title = "Mean bill length by individual and year", 
+    x = "Mean bill length",
+    y = "Individual")
