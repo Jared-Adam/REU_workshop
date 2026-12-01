@@ -1,3 +1,5 @@
+# 12/1/2026
+
 # packages #####
 library(tidyverse)
 library(here)
@@ -109,7 +111,7 @@ predation_clean <- clean_elev %>%
   scale_x_continuous(breaks = seq(1620, 2800, by = 160))+
   scale_y_continuous(limits = c(0, 10), breaks = seq(0, 10, by = 2))
 
-# clean_df and pivot long sumamrise ####
+# clean_df sumamrise ####
 
 predation_clean %>% 
   group_by(band) %>% 
@@ -118,9 +120,26 @@ predation_clean %>%
     sd_dish = sd(predation_dish), 
     sd_stick = sd(predation_stick),
     el = first(el)) %>% 
-  pivot_longer(!c(band,el),
-    names_to = "summary",
-    values_to = "Value") 
+  ggplot(aes(x = el, y = mean_dish))+
+  geom_point(size = 6, aes(color = as.factor(band)))+
+  geom_errorbar(aes(ymin = mean_dish - sd_dish, ymax = mean_dish+sd_dish))+
+  theme(axis.title = element_text(size=24),
+        panel.grid = element_blank(),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        legend.text = element_text(size = 18),
+        axis.ticks.length = unit(.25, 'cm'),
+        legend.title = element_text(size = 20),
+        strip.text.x = element_text(size = 20))+
+  labs(color = "Band", 
+    y = "Elevation", 
+    x = "Mean dish predation (x/10")+
+  ylim(NA,10)
+  
+  
+  # pivot_longer(!c(band,el),
+  #   names_to = "summary",
+  #   values_to = "Value") 
 
 
 
