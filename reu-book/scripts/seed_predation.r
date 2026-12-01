@@ -4,6 +4,7 @@ library(here)
 library(janitor)
 # data ####
 
+# how i bring in data 
 teaching_seed.dir <- here('Data', '2026-10-28_TeachingDF.csv')
 raw_df = as_tibble(read.csv(teaching_seed.dir))
 
@@ -13,8 +14,7 @@ clean_df <- as_tibble(read.csv(clean_seed.dir))
 
 # cleaning the raw ####
 
-
-raw_df %>% 
+raw_df %>%
   mutate(date_in = str_replace_all(date_in, "/26", "/2026"),
     date_out = str_replace_all(date_out, "/26", "/2026")) %>% 
   mutate(new_er_date = excel_numeric_to_date(as.numeric(date_in))) %>% #show you what the date should be 
@@ -30,7 +30,7 @@ raw_df %>%
   #fill(band, .direction = "down")
   mutate(site = 3)
 
-
+# same end result, with elvation after 
 raw_df %>% 
     mutate(date_in = str_replace_all(date_in, "/26", "/2026"),
     date_out = str_replace_all(date_out, "/26", "/2026")) %>% 
@@ -61,3 +61,85 @@ raw_df %>%
   relocate(band, el) %>% 
   mutate(el = as.numeric(el)) %>% 
   mutate(el = el*0.3) 
+
+# clean adding elevation ####
+
+clean_elev <- clean_df %>% mutate(el = case_when(band == '1' ~ '5400',
+                        band == '2' ~'6150',
+                        band == '3' ~ '6320',
+                        band == '4' ~ '6760', 
+                        band == '5' ~ '7200',
+                        band == '6' ~ '7900', 
+                        band == '7' ~ '8200',
+                        band == '8' ~ '8370',
+                        band == '9' ~ '8800',
+                        band == '10' ~ '9150')) %>% 
+  relocate(band, el) %>% 
+  mutate(el = as.numeric(el)) %>% 
+  mutate(el = el*0.3) 
+
+
+
+ # seed predation dish plot ####
+predation_clean <- clean_elev %>% 
+  mutate(dish_without_pred = present_d_ct - chewed_d_ct,
+    stick_without_pred = present_st_ct - chewed_st_ct) %>% 
+  mutate(predation_dish = 10-dish_without_pred,
+    predation_stick = 10-stick_without_pred) %>%
+  relocate(dish_without_pred, predation_dish, stick_without_pred, predation_stick)
+
+
+
+  ggplot(predation_clean, aes(x = el, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'gam',
+       formula = y ~s(x, k=4))+
+  theme_bw() +
+  xlab("Elevation (m)")+
+  ylab("Seed predation on dish (10 max)")+
+  labs(title = "Mica Creek Seed Predation - Petri Dish")+
+  theme(axis.title = element_text(size=24),
+        panel.grid = element_blank(),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        legend.text = element_text(size = 18),
+        axis.ticks.length = unit(.25, 'cm'),
+        legend.title = element_text(size = 20),
+        strip.text.x = element_text(size = 20))+
+  scale_x_continuous(breaks = seq(1620, 2800, by = 160))+
+  scale_y_continuous(limits = c(0, 10), breaks = seq(0, 10, by = 2))
+
+# clean_df and pivot long sumamrise ####
+
+predation_clean %>% 
+  group_by(band) %>% 
+  summarise(mean_dish = mean(predation_dish),
+    mean_stick = mean(predation_stick), 
+    sd_dish = sd(predation_dish), 
+    sd_stick = sd(predation_stick),
+    el = first(el)) %>% 
+  pivot_longer(!c(band,el),
+    names_to = "summary",
+    values_to = "Value") 
+
+
+
+# seeds present dish plot ####
+predation_clean %>% 
+  ggplot(aes(x = el, y = present_d_ct))+
+  geom_smooth(method = 'gam',
+       formula = y ~s(x, k=4))+
+  theme_bw() +
+  xlab("Elevation (m)")+
+  ylab("Seeds present on dish (10 max)")+
+  labs(title = "Mica Creek Seed Predation - Petri Dish")+
+  theme(axis.title = element_text(size=24),
+        panel.grid = element_blank(),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        legend.text = element_text(size = 18),
+        axis.ticks.length = unit(.25, 'cm'),
+        legend.title = element_text(size = 20),
+        strip.text.x = element_text(size = 20))+
+  scale_x_continuous(breaks = seq(1620, 2800, by = 160))+
+  ylim(0,10)

@@ -179,7 +179,7 @@ penguins %>%
 
 
 # summarize ()
-s_p <- penguins %>% 
+summarize_penguins_df <- penguins %>% 
     na.omit() %>% 
   summarize( #summarize to run summary stats 
   bill_length_mean = mean(bill_length_mm), #new column with mean value of bill length
@@ -203,7 +203,7 @@ penguins %>%
 
 # group_by() and summarize()
 
-g_p <- penguins %>% 
+grouped_penguins_df <- penguins %>% 
     na.omit() %>% 
   group_by(species, year) %>% #grouping by two columns, species and year 
   summarise( #summarize to run summary stats 
@@ -213,6 +213,10 @@ g_p <- penguins %>%
     bill_depth_sd = sd(bill_depth_mm) #new column with standard deviation value of bill depth
   ) %>% 
   mutate(year = as.factor(year))
+
+grouped_penguins_df
+
+
 
 
 # TEST ####
