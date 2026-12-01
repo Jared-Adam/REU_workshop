@@ -1,0 +1,82 @@
+---
+title: Seed predation cleaning
+---
+
+# Exploring a data set collected by Sam and Aya {.unnumbered}
+
+In this section, we will use the tools from the previous dplyr section to clean a data set collected this past summer. To evaluate seed predation by arthopods, Sam and Aya placed petri dishes and sticks in the field with one seed glued to each. They did this at 30 locations across 10 elevations. I artificially planted errors in their data set so we could work through cleaning it with dplyr. 
+
+### Cleaning a dirty data set {.unnumbered}
+
+Let's start by loading the needed packages
+
+```{r}
+#| eval: false
+install.packages("janitor")
+install.packages("here")
+```
+
+```{r} 
+#| output: false
+library(tidyverse)
+library(janitor)
+library(here)
+```
+
+Now, we will bring in our data set. I use the the here() package for bringing in data. 
+
+```{r}
+teaching_seed.dir <- here('Data', '2026-10-28_TeachingDF.csv') 
+raw_df = as_tibble(read.csv(teaching_seed.dir))
+```
+
+We does this data frame look like?
+
+```{r}
+raw_df
+```
+
+### Where do we begin? {.unnumbered}
+
+After looking at that output, it is clear there are errors with this data frame. The question is, where do you get started? 
+
+While there is no right answer to this, I tend to work left to right and clean as I go. Additionally, I seldom save my changes as a new object unitl I know all have worked. This will change when it comes time to summarise our data frame. 
+
+#### Starting with the date {.unnumbered}
+
+There are some immedaite issues with the date that stand out. First, the year is abbreviated, which means using a date-converting funciton may not work. Second, on lines 4-7, the dates are seemingly random numbers. And third, the date is a character, rather than a date. We will address these issues in this order and with each change, add a new line of code to see the workflow grow. 
+
+
+##### Expanding the abbreviation of year {.unnumbered}
+
+Using mutate and str_replace_all, we will change the year to have four digits. 
+
+```{r}
+raw_df %>% 
+    mutate(date_in = str_replace_all(date_in, "/26", "/2026"),
+    date_out = str_replace_all(date_out, "/26", "/2026"))
+```
+
+
+::: {.callout-note}
+
+In the date-abbrevaition remedy code I am not creating a new column. Rather, I am keeping the column name the same and just changing what is there. 
+
+:::
+
+##### What are those random numbers in lines 4-7? {.unnumbered}
+
+Excel date formatting can be finciy, and sometimes it does not correctly interpret our dates as dates. However, this does not mean that it is totally incorrect, it is just not showing us the date how we expected. What did I mean by that? Well, Excel started recording dates on 1899-12-30. So, when Excel shoots out a number like, "46232", into a date column, it is providing the number of days since the first instance of an Excel date, way back in 1899. Know this, however, does not solve the problem. But, we are in luck! Using the **excel_numeric_to_date()** function, we can convert these numbers to a date format. 
+
+To accomplish this, I need the value to be numeric, rather than a character. While my data set is small and I can easily scroll and see how many instances of the incorrect date are present, I will opt to not do that. Rather, I will convert my date column to numeric and store it as a new variable. This will keep the original date column but then only show me the dates of the numeric Excel date value. 
+
+```{r}
+raw_df %>% 
+    mutate(date_in = str_replace_all(date_in, "/26", "/2026"),
+    date_out = str_replace_all(date_out, "/26", "/2026")) %>% 
+  mutate(new_er_date = excel_numeric_to_date(as.numeric(date_in))) 
+
+
+```
+
+Now that I know what those numeric values meant, 

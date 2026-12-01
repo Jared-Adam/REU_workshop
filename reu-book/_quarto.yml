@@ -16,6 +16,9 @@ book:
   - part: "Section 2: Cleaning"
     chapters:
       - clean_dplyr.qmd
+  - part: "Section 3: Seed predation"
+    chapters: 
+      - seed_clean.qmd
   
 
 format:
