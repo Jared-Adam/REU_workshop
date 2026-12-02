@@ -56,7 +56,7 @@ Using mutate and str_replace_all, we will change the year to have four digits.
 
 raw_df %>% 
     mutate(date_in = str_replace_all(date_in, "/26", "/2026"),
-    date_out = str_replace_all(date_out, "/26", "/2026"))
+    date_out = str_replace_all(date_out, "/26", "/2026")) 
 ```
 
 
@@ -114,7 +114,7 @@ raw_df %>%
     .default = date_in), # new
     date_in = as.Date(date_in, "%m/%d/%Y"), # new
     date_out = as.Date(date_out, "%m/%d/%Y")) %>%  # new
-    select(1:13) # new
+    select(1:13)
 
 ```
 
@@ -209,7 +209,7 @@ raw_df %>%
     relocate(date_out, date_in, Q, Quadrat_ID, band) %>% # new
     mutate(band = case_when(Quadrat_ID == 667 ~ 3, # new 
     Quadrat_ID == 637 ~ 10, # new
-    .default = band)) # new
+    .default = band))
 
 ```
 
@@ -299,7 +299,7 @@ raw_df %>%
 raw_df %>%
     relocate(date_out, date_in, Quadrat_ID, band) %>% 
     mutate(site = case_when(Quadrat_ID == 457 | Quadrat_ID == 667 | Quadrat_ID == 285 | Quadrat_ID == 611 ~ 3,
-    .default = site)) 
+    .default = site))
 
 ```
 
@@ -344,13 +344,13 @@ raw_df %>%
                         band == '10' ~ '9150')) %>% # new 
   mutate(el_f = as.numeric(el_f)) %>%  # new
   mutate(el_m = el_f*0.3) %>%  # new: convert feet to meters
-  relocate(el_m, el_f, .after = band) # new
+  relocate(el_m, el_f, .after = band)  # new
 
 ```
 
 ### CLEANED {.unnumbered}
 
-From a purely metadata/ hierarchy point of view, this data set is now cleaned! We will now save these changes to a new data frame and start seom visualization where we can check for methodological errors in our data entry process and create preliminary figures to understand our data more. 
+From a purely metadata/ hierarchy point of view, this data set is now cleaned!  
 
 ```{r}
 #| warning: false
@@ -385,3 +385,53 @@ cleaned_seed <- raw_df %>%
   relocate(el_m, el_f, .after = band) 
 
 ```
+
+### Predation {.unnumbered}
+
+The last thing we will do is clean our variable names and create a column for predation. 
+
+
+First, we need to check that the data were enetered correctly. Since all values must fall between 0 and 10, we will filter to see if any exceed those boundaries. To do this, I will nest an if_any function inside filter, define the columns I want to look at that, and then sent the parameter of, "show me the rows that are not between 0 and 10."
+
+
+```{r}
+
+  cleaned_seed %>% 
+    filter(if_any(c(present.dish_count, present.stick_count, chewed_d_ct, chewed_st_ct), ~ !between(.x, 0,10)))
+```
+
+We see that there was one instance that the data were entered incorrectly by exceeding the margins of what was possible. Fortunately, after consulting the raw data sheet, the 200 should actually be a 2. We will now make that change, create two new naming variables, and calculate new column. 
+
+The first thing I want to do is create a new variable for the total seed predation per quadrat. From the data collected, I have seeds that were left behind, seeds that were chewed on but not taken, and seeds that were present but had begone detached from the glue. So, I would like to create a column for the total predation per quadrat. 
+
+To do this, I will first subtract the chewed seeds form the seeds left behind (present). Then, I will subtract this new value from 10 since 10 seeds were put out for each treatment. I will then filter for values that exceed 10 or are negative, since either case would be an error. 
+
+
+::: {.callout-note}
+
+We conducted a glue assay to confirm that missing seeds were likely removed by a seed predator. So, we will consider missing seeds in our summation of predation.
+
+Also, I am going to move these rows to the front as I make changes so I can view them. 
+
+:::
+
+
+```{r}
+final_full_seed <- cleaned_seed %>% 
+    mutate(present.dish_count = case_when(Quadrat_ID == 629 ~ 2, .default = present.dish_count)) %>% 
+    rename(pres_d_ct = present.dish_count,
+    pres_st_ct = present.stick_count) %>% 
+  mutate(dish_without_pred = pres_d_ct - chewed_d_ct,
+    stick_without_pred = pres_st_ct - chewed_st_ct) %>% 
+  mutate(predation_dish = 10-dish_without_pred,
+    predation_stick = 10-stick_without_pred) %>%
+  relocate(dish_without_pred, predation_dish, stick_without_pred, predation_stick)
+
+```
+
+
+
+We will now save these changes to a new data frame. This data frame is named final_full_seed becuase it contains all of the information we may be interested in. 
+
+
+ In the next section, we will start some grouping by hierarchy and data visulaization. 

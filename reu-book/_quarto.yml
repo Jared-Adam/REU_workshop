@@ -19,10 +19,12 @@ book:
   - part: "Section 3: Seed predation"
     chapters: 
       - seed_clean.qmd
+      - seed_hieracrhy.qmd
   
 engine: knitr
 format:
  html:
+    df-print: paged
     theme: cosmo
     title-block-banner: "#FF527A"
     title-block-banner-color: "#D4D4D4"
