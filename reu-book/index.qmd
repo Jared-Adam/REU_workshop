@@ -9,3 +9,12 @@ In this document, I will share all of things we have dicussed and start to share
 This course will be entirely focussed on **R**. While there is no required IDE, I encourage you to start with R studio. 
 
 Additionally, while **Github** fluency is not required, I will be sharing scripts and data via Github, so please create a username and send it to me via slack. 
+
+
+```{r}
+#| include: false
+#| cache: false
+
+library(xml2)
+library(downlit)
+```

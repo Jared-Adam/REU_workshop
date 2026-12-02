@@ -20,7 +20,7 @@ book:
     chapters: 
       - seed_clean.qmd
   
-
+engine: knitr
 format:
  html:
     theme: cosmo

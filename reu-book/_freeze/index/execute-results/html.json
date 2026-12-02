@@ -1,0 +1,15 @@
+{
+  "hash": "1ea041832a7d9ae3e98cf6315ef0dd42",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Welcome! {.unnumbered}\n\n## Welcome to an introductory R workshop for REU students \n\nThis workshop is designed to serve as an introduction to R, data wrangling, and data visulatization. Since we only meet on a biweekly basis, it is adivsed that you continue to work on the skills on your own time. \n\nIn this document, I will share all of things we have dicussed and start to share new things. While the code in this document is not interactive, you can copy and paste it into your own script. In addition to this document, I will provide raw data scripts with minimal annotations, since the code will match what is shared here. \n\nThis course will be entirely focussed on **R**. While there is no required IDE, I encourage you to start with R studio. \n\nAdditionally, while **Github** fluency is not required, I will be sharing scripts and data via Github, so please create a username and send it to me via slack. \n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
