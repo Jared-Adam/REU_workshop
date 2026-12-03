@@ -10,8 +10,9 @@ library(here)
 library(janitor)
 library(pins)
 
-
-
+board <- board_folder("data_cache")
+final_full_seed <- board  %>% 
+    pin_read("final_full_seed")
 
 ```
 

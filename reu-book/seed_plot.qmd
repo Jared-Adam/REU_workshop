@@ -1,5 +1,12 @@
 ---
 title: Ggplot for seed predation
+
+format: 
+  html:
+    fig-height: 7
+    fig-width: 10
+    fig-format: png
+    fig-dpi: 300
 ---
 
 ```{r}
@@ -16,13 +23,310 @@ library(pins)
 ```
 
 ```{r}
+#| include: false
+#| echo: false
 board <- board_folder("data_cache")
-data <- board  %>% 
+band_summary <- board  %>% 
     pin_read("band_summary")
+overall_summary <- board  %>% 
+    pin_read("overall_summary")
+final_full_seed <- board  %>% 
+    pin_read("final_full_seed")
+```
+
+## We will now plot our data {.unnumbered}
+
+### Full data set {.unnumbered}
+
+::: {.callout-note}
+
+This will not be an extensive introduction to plotting, however, I will work through one example line-by-line. 
+
+:::
+
+We will start by plotting predation from the dish in our full data set, final_full_seed. 
+
+
+#### Basic ggplot {.unnumbered}
+
+ggplot syntax requires a data set, followed by the aesthetic, which is where we define our axes. In this case, I want elevation in meters on the x-axis and predation on the y-axis.
+
+```{r}
+ggplot(final_full_seed, aes(x = el_m, y = predation_dish))
 
 ```
 
 
+::: {.callout-note}
+
+Since we did not explicity say what type of plot we wanted, no data are present. 
+
+:::
+
+
+#### Type of plot {.unnumbered}
+
+We will now add a geom_point argument to create a scatter plot. 
+
+
+::: {.callout-important}
+
+Using ggplot is similar to when we clean data where we can link multiple commands at once. However, instead of using the pipe operator, we now use a plus [+] sign.
+
+:::
+
 ```{r}
-data
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point()
+
+```
+
+#### Dot size change {.unnumbered}
+
+This would be easier to interpet with bigger points. 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)
+```
+
+#### Adding a line {.unnumbered}
+
+Let's add a line of best fit to our plot. 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'lm', formula = 'y~x')
+```
+
+
+#### Theme changes {.unnumbered}
+
+At this point, I am pleased with the general layout. Let's start to look at other changes we can make to clean this plot up. I will start by adding an pre-defined black and white theme using theme_bw(). 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'lm', formula = 'y~x')+
+    theme_bw()
+
+```
+
+#### Titles and labels {.unnumbered}
+
+Now I will change axes titles and add a plot title using labs(). 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'lm', formula = 'y~x')+
+    theme_bw()+
+  labs(x = "Elevation (m)",
+  y = "Seed predation on dish (10 max)",
+  title = "Mica Creek Seed Predation - Petri Dish")
+
+```
+
+
+#### Text size {.unnumbered}
+
+I will now increase the size of the text on the axes and ticks using theme(). 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'lm', formula = 'y~x')+
+    theme_bw()+
+  xlab("Elevation (m)")+
+  ylab("Seed predation on dish (10 max)")+
+  labs(title = "Mica Creek Seed Predation - Petri Dish")+
+  theme(axis.title = element_text(size=24),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24))
+
+```
+
+#### Grid line removal {.unnumbered}
+
+Personally, I do not like the grid lines in the background, so I will not remove those. 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'lm', formula = 'y~x')+
+    theme_bw()+
+  xlab("Elevation (m)")+
+  ylab("Seed predation on dish (10 max)")+
+  labs(title = "Mica Creek Seed Predation - Petri Dish")+
+  theme(axis.title = element_text(size=24),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        panel.grid = element_blank())
+
+```
+
+
+#### Tick mark size {.unnumbered}
+
+As I look at this plot, I noticed the tick marks are disproportionately small relative to the text, so let's make those larger. 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'lm', formula = 'y~x')+
+    theme_bw()+
+  xlab("Elevation (m)")+
+  ylab("Seed predation on dish (10 max)")+
+  labs(title = "Mica Creek Seed Predation - Petri Dish")+
+  theme(axis.title = element_text(size=24),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        panel.grid = element_blank(),
+        axis.ticks.length = unit(.25, 'cm'))
+
+```
+
+
+#### Axis breaks {.unnumbered}
+
+Great. The last change I will make is manually setting my x and y axis limits and breaks. Since my y axis should be all whole numbers in this plot, I will start but setting that range from 0-10. Next, I will change the x-axis limits so the first points are not floating above blank space. 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'lm', formula = 'y~x')+
+    theme_bw()+
+  xlab("Elevation (m)")+
+  ylab("Seed predation on dish (10 max)")+
+  labs(title = "Mica Creek Seed Predation - Petri Dish")+
+  theme(axis.title = element_text(size=24),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        panel.grid = element_blank(),
+        axis.ticks.length = unit(.25, 'cm'))+
+  scale_x_continuous(breaks = seq(1620, 2800))+
+  scale_y_continuous(breaks = c(0, 10))
+
+```
+
+
+#### Axis break sequences {.unnumbered}
+
+So, I have succesfully set the breaks, but now my axes are not decsriptive. My y-axis has two numbers and my x-axis has every elevation from the bottom to the top of the mountain we sampled. To remedy this, we will set limits. For the y-axis, I will add a tick mark in increments of 2, and for the x-axis, I will do increments of 160. 
+
+```{r}
+  ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
+  geom_point(size = 6)+
+    geom_smooth(method = 'lm', formula = 'y~x')+
+    theme_bw()+
+  xlab("Elevation (m)")+
+  ylab("Seed predation on dish (10 max)")+
+  labs(title = "Mica Creek Seed Predation - Petri Dish")+
+  theme(axis.title = element_text(size=24),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        panel.grid = element_blank(),
+        axis.ticks.length = unit(.25, 'cm'))+
+  scale_x_continuous(breaks = seq(1620, 2800, by = 160))+
+  scale_y_continuous(breaks = seq(0, 10, by = 2))
+
+```
+
+
+### Ungrouped {.unnumbered}
+
+Now that we have seen how a ggplot is made, let's investigate our other two data sets. 
+
+What happens when we plot ungrouped data? Because we have no grouping variables, we are quite limited on plotting. However, these values may be important to report in table.
+
+```{r}
+ggplot(overall_summary, aes(x = mean_dish, y = mean_stick))+
+    geom_point()
+
+```
+
+
+
+### Grouping variable {.unnumbered}
+
+In the next two figures, I will plot the mean predation from the dishes, change the point color for band, and add error bars of our standard deviation around each point. 
+
+```{r}
+  ggplot(band_summary, aes(x = elevation, y = mean_dish))+
+  geom_point(size = 6, aes(color = band))+
+  geom_errorbar(aes(ymin = mean_dish - sd_dish, ymax = mean_dish+sd_dish))+
+  theme(axis.title = element_text(size=24),
+        panel.grid = element_blank(),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        legend.text = element_text(size = 18),
+        axis.ticks.length = unit(.25, 'cm'),
+        legend.title = element_text(size = 20),
+        strip.text.x = element_text(size = 20))+
+  labs(color = "Band", 
+    x = "Elevation", 
+    y = "Mean dish predation (x/10)",
+    title = "Mean dish-seed predation")+
+  ylim(0,10)
+```
+
+```{r}
+  ggplot(band_summary, aes(x = elevation, y = mean_stick))+
+  geom_point(size = 6, aes(color = band))+
+  geom_errorbar(aes(ymin = mean_stick - sd_stick, ymax = mean_stick+sd_stick))+
+  theme(axis.title = element_text(size=24),
+        panel.grid = element_blank(),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        legend.text = element_text(size = 18),
+        axis.ticks.length = unit(.25, 'cm'),
+        legend.title = element_text(size = 20),
+        strip.text.x = element_text(size = 20))+
+  labs(color = "Band", 
+    x = "Elevation", 
+    y = "Mean stick predation (x/10)",
+    title = "Mean stick-seed predation")+
+  ylim(0,10)
+```
+
+### One more dataframe manipulation {.unnumbered}
+
+These plots are great, but I really watnt to see dish and stick predation on the same plot, but my dataframe is currently not set up to accomplish this. So, let's change that!
+
+The goal of this code is to put all of the values I want to plot in the same column while retaining the band and elevation information. To do this, I define the columns I want to manipulate, assign their values to a new column 'value' and name that column 'name'.
+
+I am also going to preemptivley change the name of the variables in the name column so when I put them in the plot legend, the names are cleaner. 
+
+```{r}
+band_summary_long <- band_summary %>% 
+    pivot_longer(cols = c(mean_dish, mean_stick),
+    values_to = 'value',
+    names_to = 'name') %>% 
+        mutate(name = case_when(name == "mean_dish" ~ "Dish", 
+        name == "mean_stick" ~ "Stick"))
+
+band_summary_long
+```
+
+```{r}
+ggplot(band_summary_long, aes(x = elevation, y = value))+
+    geom_point(size = 6, aes(shape = name))+
+    geom_smooth(method = 'lm', formula = 'y~x')+
+  theme(axis.title = element_text(size=24),
+        panel.grid = element_blank(),
+        plot.title = element_text(size=24),
+        axis.text = element_text(size = 24),
+        legend.text = element_text(size = 18),
+        axis.ticks.length = unit(.25, 'cm'),
+        legend.title = element_text(size = 20),
+        strip.text.x = element_text(size = 20))+
+  labs(color = "Band", 
+    x = "Elevation", 
+    y = "Mean predation (x/10)",
+    title = "Mean seed predation by type", 
+    shape = "Type")+
+  ylim(0,10)
+
+
 ```

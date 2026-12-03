@@ -13,7 +13,8 @@ Let's start by loading the needed packages
 ```{r}
 #| include: false
 #| echo: false
-install.packages("pins")
+install.packages("pins", repos = "https://r-project.org")
+
 
 library(pins)
 ```
