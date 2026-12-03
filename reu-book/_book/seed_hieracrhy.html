@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
 <title>7&nbsp; Hierarchy in our data – REU Workshop</title>
 <style>
 /* Default styles provided by pandoc.
@@ -63,7 +60,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
-
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -71,6 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./seed_plot.html" rel="next">
 <link href="./seed_clean.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -82,8 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c2b08e7e9e4d0725d7c99c9a799ba6e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-75ff7efe199f057b6ba4fcf0cc84b901.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-75ff7efe199f057b6ba4fcf0cc84b901.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -109,8 +105,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-<style>
+}</script><style>
 
       .quarto-title-block .quarto-title-banner h1,
       .quarto-title-block .quarto-title-banner h2,
@@ -127,16 +122,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 background: #FF527A;
       }
 </style>
-
-
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
-
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top quarto-banner">
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -147,13 +139,11 @@ background: #FF527A;
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
-  <div class="quarto-title-banner page-columns page-full">
+  </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./seed_clean.html">Section 3: Seed predation</a></li><li class="breadcrumb-item"><a href="./seed_hieracrhy.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hierarchy in our data</span></a></li></ol></nav>
-      <div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hierarchy in our data</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+      <div class="quarto-title-block"><div><h1 class="title">
+<span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hierarchy in our data</span>
+</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
                       </div>
   </div>
     
@@ -168,8 +158,7 @@ background: #FF527A;
   
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">REU Workshop</a> 
     </div>
@@ -181,7 +170,7 @@ background: #FF527A;
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome!</span></a>
@@ -192,8 +181,8 @@ background: #FF527A;
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Section 1: Introduction</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./intro_start.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is code?</span></span></a>
@@ -218,28 +207,28 @@ background: #FF527A;
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-2-label">Section 2: Cleaning</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./clean_dplyr.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Clean data with dplyr</span></span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-3-label">Section 3: Seed predation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./seed_clean.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Seed predation cleaning</span></span></a>
@@ -251,41 +240,151 @@ background: #FF527A;
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hierarchy in our data</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./seed_plot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ggplot for seed predation</span></span></a>
+  </div>
+</li>
       </ul>
-  </li>
+</li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#exploring-how-we-can-group-our-data-sets" id="toc-exploring-how-we-can-group-our-data-sets" class="nav-link active" data-scroll-target="#exploring-how-we-can-group-our-data-sets">Exploring how we can group our data set(s)</a></li>
+<li>
+<a href="#exploring-hierarchy-in-our-data-sets" id="toc-exploring-hierarchy-in-our-data-sets" class="nav-link active" data-scroll-target="#exploring-hierarchy-in-our-data-sets">Exploring hierarchy in our data set(s)</a>
+  <ul class="collapse">
+<li><a href="#what-is-data-hierarchy" id="toc-what-is-data-hierarchy" class="nav-link" data-scroll-target="#what-is-data-hierarchy">What is data hierarchy?</a></li>
+  <li><a href="#how-can-we-group-seed-predation-based-on-hierarchy" id="toc-how-can-we-group-seed-predation-based-on-hierarchy" class="nav-link" data-scroll-target="#how-can-we-group-seed-predation-based-on-hierarchy">How can we group seed predation based on hierarchy?</a></li>
+  <li><a href="#grouping-our-data" id="toc-grouping-our-data" class="nav-link" data-scroll-target="#grouping-our-data">Grouping our data</a></li>
+  <li><a href="#retaining-desired-information" id="toc-retaining-desired-information" class="nav-link" data-scroll-target="#retaining-desired-information">Retaining desired information</a></li>
   </ul>
-</nav>
+</li>
+  </ul></nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
-
-
-
-
-
-<section id="exploring-how-we-can-group-our-data-sets" class="level1 unnumbered">
-<h1 class="unnumbered">Exploring how we can group our data set(s)</h1>
-<p>Grouping our data sets allows us to explore the varying levels with which we collected data. For example, the seed predation data set has three levels: band (1-10), quadrat (1-3), and quadrat ID (1-30). Within this hierarchy, we are able to investigate our data at any of these three levels. Since all petri dishes were collected on the same date, we do not have to consider timing in our hierarchy.</p>
-<p>In this section, we will group the cleaned seed data set by differnt variable and collect summary statistics for plotting.</p>
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1"><section id="exploring-hierarchy-in-our-data-sets" class="level1 unnumbered"><h1 class="unnumbered">Exploring hierarchy in our data set(s)</h1>
+<section id="what-is-data-hierarchy" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="what-is-data-hierarchy">What is data hierarchy?</h2>
+<p>Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as ecological scales of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit decisions to remove or retain higher order levels.</p>
+</section><section id="how-can-we-group-seed-predation-based-on-hierarchy" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="how-can-we-group-seed-predation-based-on-hierarchy">How can we group seed predation based on hierarchy?</h2>
+<p>Grouping our data sets allows us to explore the levels with which we collected data. For example, the seed predation data set has two levels: band (1-10) and quadrat ID (1-30). Since all seeds were collected on the same date, we do not have to consider timing in our hierarchy.</p>
+<p>In this section, we will group the cleaned seed data set and collect summary statistics for plotting.</p>
+</section><section id="grouping-our-data" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="grouping-our-data">Grouping our data</h2>
+<p>First, we will summarise our data set without any grouping variables. This will show us the summary stats of the whole data set. Additionally, I will be saving each group I make as a new variable so we can then plot them.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">overall_summary</span> <span class="op">&lt;-</span> <span class="va">final_full_seed</span> <span class="op">%&gt;%</span> </span>
+<span>    <span class="fu">summarise</span><span class="op">(</span>mean_dish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">predation_dish</span><span class="op">)</span>,</span>
+<span>    sd_dish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">predation_dish</span><span class="op">)</span>,</span>
+<span>    mean_stick <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">predation_stick</span><span class="op">)</span>,</span>
+<span>    sd_stick <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">predation_stick</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">overall_summary</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["mean_dish"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["sd_dish"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["mean_stick"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["sd_stick"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"3.466667","2":"3.025562","3":"5.9","4":"0.8030116"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Now we will group by band, which is the highest-level variable. After grouping, using the summarize function, we will collect the means and standard deviations of predation.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Note that when I use a grouping variable, I lose the other information, some of which may be pertinent.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">final_full_seed</span> <span class="op">%&gt;%</span> </span>
+<span>    <span class="fu">group_by</span><span class="op">(</span><span class="va">band</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>    <span class="fu">summarise</span><span class="op">(</span>mean_dish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">predation_dish</span><span class="op">)</span>,</span>
+<span>    sd_dish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">predation_dish</span><span class="op">)</span>,</span>
+<span>    mean_stick <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">predation_stick</span><span class="op">)</span>,</span>
+<span>    sd_stick <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">predation_stick</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["band"],"name":[1],"type":["fct"],"align":["left"]},{"label":["mean_dish"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["sd_dish"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["mean_stick"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["sd_stick"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"1","2":"2.3333333","3":"1.1547005","4":"6.333333","5":"1.5275252"},{"1":"2","2":"3.3333333","3":"3.0550505","4":"6.000000","5":"0.0000000"},{"1":"3","2":"7.0000000","3":"2.0000000","4":"6.000000","5":"0.0000000"},{"1":"4","2":"4.3333333","3":"4.9328829","4":"6.333333","5":"1.5275252"},{"1":"5","2":"1.3333333","3":"1.1547005","4":"5.000000","5":"0.0000000"},{"1":"6","2":"4.0000000","3":"3.6055513","4":"5.333333","5":"0.5773503"},{"1":"7","2":"5.0000000","3":"2.6457513","4":"5.666667","5":"1.1547005"},{"1":"8","2":"0.3333333","3":"0.5773503","4":"6.000000","5":"0.0000000"},{"1":"9","2":"3.6666667","3":"4.0414519","4":"6.333333","5":"0.5773503"},{"1":"10","2":"3.3333333","3":"2.8867513","4":"6.000000","5":"0.0000000"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section><section id="retaining-desired-information" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="retaining-desired-information">Retaining desired information</h2>
+<p>I still want to keep elevation in my data set since I to plot by elevation. So, how do I retain that variable?</p>
+<p>Since band and elevation are synomyms with different values, I can group by both of them to retain the elevation values in my new data frame.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">final_full_seed</span> <span class="op">%&gt;%</span> </span>
+<span>    <span class="fu">group_by</span><span class="op">(</span><span class="va">band</span>, <span class="va">el_m</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>    <span class="fu">summarise</span><span class="op">(</span>mean_dish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">predation_dish</span><span class="op">)</span>,</span>
+<span>    sd_dish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">predation_dish</span><span class="op">)</span>,</span>
+<span>    mean_stick <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">predation_stick</span><span class="op">)</span>,</span>
+<span>    sd_stick <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">predation_stick</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by band and el_m.
+ℹ Output is grouped by band.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(band, el_m))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.</code></pre>
+</div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["band"],"name":[1],"type":["fct"],"align":["left"]},{"label":["el_m"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["mean_dish"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["sd_dish"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["mean_stick"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["sd_stick"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"1","2":"1620","3":"2.3333333","4":"1.1547005","5":"6.333333","6":"1.5275252"},{"1":"2","2":"1845","3":"3.3333333","4":"3.0550505","5":"6.000000","6":"0.0000000"},{"1":"3","2":"1896","3":"7.0000000","4":"2.0000000","5":"6.000000","6":"0.0000000"},{"1":"4","2":"2028","3":"4.3333333","4":"4.9328829","5":"6.333333","6":"1.5275252"},{"1":"5","2":"2160","3":"1.3333333","4":"1.1547005","5":"5.000000","6":"0.0000000"},{"1":"6","2":"2370","3":"4.0000000","4":"3.6055513","5":"5.333333","6":"0.5773503"},{"1":"7","2":"2460","3":"5.0000000","4":"2.6457513","5":"5.666667","6":"1.1547005"},{"1":"8","2":"2511","3":"0.3333333","4":"0.5773503","5":"6.000000","6":"0.0000000"},{"1":"9","2":"2640","3":"3.6666667","4":"4.0414519","5":"6.333333","6":"0.5773503"},{"1":"10","2":"2745","3":"3.3333333","4":"2.8867513","5":"6.000000","6":"0.0000000"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>In the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarize function to retain elevation.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What this elevation-retention code does is creates a new column for every first instance of elevation per the grouping variable, band. Thus, we can retain any information we want and still group our data set to the level of interest.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">band_summary</span> <span class="op">&lt;-</span> <span class="va">final_full_seed</span> <span class="op">%&gt;%</span> </span>
+<span>    <span class="fu">group_by</span><span class="op">(</span><span class="va">band</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>    <span class="fu">summarize</span><span class="op">(</span>mean_dish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">predation_dish</span><span class="op">)</span>,</span>
+<span>    sd_dish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">predation_dish</span><span class="op">)</span>,</span>
+<span>    mean_stick <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">predation_stick</span><span class="op">)</span>,</span>
+<span>    sd_stick <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">predation_stick</span><span class="op">)</span>,</span>
+<span>    elevation <span class="op">=</span> <span class="fu">first</span><span class="op">(</span><span class="va">el_m</span><span class="op">)</span><span class="op">)</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">board</span> <span class="op">&lt;-</span> <span class="fu">board_folder</span><span class="op">(</span><span class="st">"data_cache"</span><span class="op">)</span></span>
+<span><span class="va">board</span> <span class="op">%&gt;%</span> </span>
+<span>    <span class="fu">pin_write</span><span class="op">(</span><span class="va">band_summary</span>, name <span class="op">=</span> <span class="st">"band_summary"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Guessing `type = 'rds'`
+! The hash of pin "band_summary" has not changed.
+• Your pin will not be stored.</code></pre>
+</div>
+</div>
 
 
 <!-- -->
 
-</section>
-
-</main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -808,31 +907,178 @@ background: #FF527A;
       }
     }
   });
-  </script>
-  <script type="application/javascript">
+  </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="./seed_clean.html" class="pagination-link" aria-label="Seed predation cleaning">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Seed predation cleaning</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./seed_plot.html" class="pagination-link" aria-label="Ggplot for seed predation">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ggplot for seed predation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Hierarchy in our data </span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exploring how we can group our data set(s) {.unnumbered}</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Grouping our data sets allows us to explore the varying levels with which we collected data. For example, the seed predation data set has three levels: band (1-10), quadrat (1-3), and quadrat ID (1-30). Within this hierarchy, we are able to investigate our data at any of these three levels. Since all petri dishes were collected on the same date, we do not have to consider timing in our hierarchy. </span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>In this section, we will group the cleaned seed data set by differnt variable and collect summary statistics for plotting. </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Hierarchy in our data </span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: false</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pins)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>teaching_seed.dir <span class="ot">&lt;-</span> <span class="fu">here</span>(<span class="st">'Data'</span>, <span class="st">'2026-10-28_TeachingDF.csv'</span>) </span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>raw_df <span class="ot">=</span> <span class="fu">as_tibble</span>(<span class="fu">read.csv</span>(teaching_seed.dir))</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>final_full_seed <span class="ot">&lt;-</span> raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, </span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, </span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band)) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">case_when</span>(band <span class="sc">==</span> <span class="st">'1'</span> <span class="sc">~</span> <span class="st">'5400'</span>, </span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'2'</span> <span class="sc">~</span><span class="st">'6150'</span>, </span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'3'</span> <span class="sc">~</span> <span class="st">'6320'</span>, </span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'4'</span> <span class="sc">~</span> <span class="st">'6760'</span>,  </span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'5'</span> <span class="sc">~</span> <span class="st">'7200'</span>, </span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'6'</span> <span class="sc">~</span> <span class="st">'7900'</span>,  </span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'7'</span> <span class="sc">~</span> <span class="st">'8200'</span>, </span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'8'</span> <span class="sc">~</span> <span class="st">'8370'</span>, </span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'9'</span> <span class="sc">~</span> <span class="st">'8800'</span>, </span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'10'</span> <span class="sc">~</span> <span class="st">'9150'</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">as.numeric</span>(el_f)) <span class="sc">%&gt;%</span>  </span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_m =</span> el_f<span class="sc">*</span><span class="fl">0.3</span>) <span class="sc">%&gt;%</span>  </span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">as.factor</span>(band)) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(el_m, el_f, <span class="at">.after =</span> band) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">present.dish_count =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">629</span> <span class="sc">~</span> <span class="dv">2</span>, <span class="at">.default =</span> present.dish_count)) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">pres_d_ct =</span> present.dish_count,</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">pres_st_ct =</span> present.stick_count) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dish_without_pred =</span> pres_d_ct <span class="sc">-</span> chewed_d_ct,</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">stick_without_pred =</span> pres_st_ct <span class="sc">-</span> chewed_st_ct) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">predation_dish =</span> <span class="dv">10</span><span class="sc">-</span>dish_without_pred,</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">predation_stick =</span> <span class="dv">10</span><span class="sc">-</span>stick_without_pred)</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exploring hierarchy in our data set(s) {.unnumbered}</span></span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## What is data hierarchy? {.unnumbered}</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as ecological scales of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit decisions to remove or retain higher order levels.</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a><span class="fu">## How can we group seed predation based on hierarchy? {.unnumbered}</span></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>Grouping our data sets allows us to explore the levels with which we collected data. For example, the seed predation data set has two levels: band (1-10) and quadrat ID (1-30). Since all seeds were collected on the same date, we do not have to consider timing in our hierarchy. </span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>In this section, we will group the cleaned seed data set and collect summary statistics for plotting. </span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## Grouping our data {.unnumbered}</span></span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>First, we will summarise our data set without any grouping variables. This will show us the summary stats of the whole data set. Additionally, I will be saving each group I make as a new variable so we can then plot them.</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>overall_summary <span class="ot">&lt;-</span> final_full_seed <span class="sc">%&gt;%</span> </span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_dish =</span> <span class="fu">mean</span>(predation_dish),</span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_dish =</span> <span class="fu">sd</span>(predation_dish),</span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_stick =</span> <span class="fu">mean</span>(predation_stick),</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_stick =</span> <span class="fu">sd</span>(predation_stick))</span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>overall_summary</span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>Now we will group by band, which is the highest-level variable. After grouping, using the summarize function, we will collect the means and standard deviations of predation. </span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a>Note that when I use a grouping variable, I lose the other information, some of which may be pertinent. </span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>final_full_seed <span class="sc">%&gt;%</span> </span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(band) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_dish =</span> <span class="fu">mean</span>(predation_dish),</span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_dish =</span> <span class="fu">sd</span>(predation_dish),</span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_stick =</span> <span class="fu">mean</span>(predation_stick),</span>
+<span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_stick =</span> <span class="fu">sd</span>(predation_stick))</span>
+<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a><span class="fu">## Retaining desired information {.unnumbered}</span></span>
+<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a>I still want to keep elevation in my data set since I to plot by elevation. So, how do I retain that variable?</span>
+<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a>Since band and elevation are synomyms with different values, I can group by both of them to retain the elevation values in my new data frame. </span>
+<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>final_full_seed <span class="sc">%&gt;%</span> </span>
+<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(band, el_m) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_dish =</span> <span class="fu">mean</span>(predation_dish),</span>
+<span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_dish =</span> <span class="fu">sd</span>(predation_dish),</span>
+<span id="cb8-129"><a href="#cb8-129" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_stick =</span> <span class="fu">mean</span>(predation_stick),</span>
+<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_stick =</span> <span class="fu">sd</span>(predation_stick))</span>
+<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a>In the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarize function to retain elevation. </span>
+<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>What this elevation-retention code does is creates a new column for every first instance of elevation per the grouping variable, band. Thus, we can retain any information we want and still group our data set to the level of interest. </span>
+<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-145"><a href="#cb8-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a>band_summary <span class="ot">&lt;-</span> final_full_seed <span class="sc">%&gt;%</span> </span>
+<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(band) <span class="sc">%&gt;%</span> </span>
+<span id="cb8-151"><a href="#cb8-151" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">mean_dish =</span> <span class="fu">mean</span>(predation_dish),</span>
+<span id="cb8-152"><a href="#cb8-152" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_dish =</span> <span class="fu">sd</span>(predation_dish),</span>
+<span id="cb8-153"><a href="#cb8-153" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_stick =</span> <span class="fu">mean</span>(predation_stick),</span>
+<span id="cb8-154"><a href="#cb8-154" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_stick =</span> <span class="fu">sd</span>(predation_stick),</span>
+<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a>    <span class="at">elevation =</span> <span class="fu">first</span>(el_m)) </span>
+<span id="cb8-156"><a href="#cb8-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-157"><a href="#cb8-157" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-158"><a href="#cb8-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-159"><a href="#cb8-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-162"><a href="#cb8-162" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-163"><a href="#cb8-163" aria-hidden="true" tabindex="-1"></a>board <span class="ot">&lt;-</span> <span class="fu">board_folder</span>(<span class="st">"data_cache"</span>)</span>
+<span id="cb8-164"><a href="#cb8-164" aria-hidden="true" tabindex="-1"></a>board <span class="sc">%&gt;%</span> </span>
+<span id="cb8-165"><a href="#cb8-165" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pin_write</span>(band_summary, <span class="at">name =</span> <span class="st">"band_summary"</span>)</span>
+<span id="cb8-166"><a href="#cb8-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-167"><a href="#cb8-167" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-168"><a href="#cb8-168" aria-hidden="true" tabindex="-1"></a></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-
 
 
 

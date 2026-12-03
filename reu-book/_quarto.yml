@@ -20,6 +20,7 @@ book:
     chapters: 
       - seed_clean.qmd
       - seed_hieracrhy.qmd
+      - seed_plot.qmd
   
 engine: knitr
 format:

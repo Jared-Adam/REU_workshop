@@ -11,9 +11,18 @@ In this section, we will use the tools from the previous dplyr section to clean 
 Let's start by loading the needed packages
 
 ```{r}
+#| include: false
+#| echo: false
+install.packages("pins")
+
+library(pins)
+```
+
+```{r}
 #| eval: false
 install.packages("janitor")
 install.packages("here")
+
 ```
 
 ```{r} 
@@ -305,7 +314,7 @@ raw_df %>%
 
 ### Elevation {.unnumbered}
 
-Now it is time to add elevation to our respective bands!
+Now it is time to add elevation to our respective bands! Additionally, I am going to convert band to a factor, which will be necessary for when I plot these data. 
 
 
 ::: {.callout-tip}
@@ -344,6 +353,7 @@ raw_df %>%
                         band == '10' ~ '9150')) %>% # new 
   mutate(el_f = as.numeric(el_f)) %>%  # new
   mutate(el_m = el_f*0.3) %>%  # new: convert feet to meters
+  mutate(band = as.factor(band)) %>% # new: band to factor
   relocate(el_m, el_f, .after = band)  # new
 
 ```
@@ -380,8 +390,9 @@ cleaned_seed <- raw_df %>%
                         band == '8' ~ '8370', 
                         band == '9' ~ '8800', 
                         band == '10' ~ '9150')) %>% 
-  mutate(el_f = as.numeric(el_f)) %>%  # new
+  mutate(el_f = as.numeric(el_f)) %>%  
   mutate(el_m = el_f*0.3) %>%  
+  mutate(band = as.factor(band)) %>% 
   relocate(el_m, el_f, .after = band) 
 
 ```
@@ -440,11 +451,21 @@ final_full_seed <- cleaned_seed %>%
   mutate(dish_without_pred = pres_d_ct - chewed_d_ct,
     stick_without_pred = pres_st_ct - chewed_st_ct) %>% 
   mutate(predation_dish = 10-dish_without_pred,
-    predation_stick = 10-stick_without_pred) %>%
-  relocate(dish_without_pred, predation_dish, stick_without_pred, predation_stick)
+    predation_stick = 10-stick_without_pred)
 
 ```
 
 
 
  In the next section, we will start some grouping by hierarchy and data visulaization. 
+
+
+
+```{r}
+#| include: false
+#| echo: false
+board <- board_folder("data_cache")
+board %>% 
+    pin_write(final_full_seed, name = "final_full_seed")
+
+```

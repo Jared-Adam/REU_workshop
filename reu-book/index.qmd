@@ -17,4 +17,5 @@ Additionally, while **Github** fluency is not required, I will be sharing script
 
 library(xml2)
 library(downlit)
+library(tidyverse)
 ```

@@ -1,0 +1,28 @@
+---
+title: Ggplot for seed predation
+---
+
+```{r}
+#| include: false
+#| cache: false
+
+library(tidyverse)
+library(here)
+library(janitor)
+library(xml2)
+library(downlit)
+library(pins)
+
+```
+
+```{r}
+board <- board_folder("data_cache")
+data <- board  %>% 
+    pin_read("band_summary")
+
+```
+
+
+```{r}
+data
+```
