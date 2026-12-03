@@ -2,9 +2,58 @@
 title: Hierarchy in our data 
 ---
 
-# Exploring how we can group our data set(s) {.unnumbered}
+# Exploring hierarchy in our data set(s) {.unnumbered}
 
-Grouping our data sets allows us to explore the varying levels with which we collected data. For example, the seed predation data set has three levels: band (1-10), quadrat (1-3), and quadrat ID (1-30). Within this hierarchy, we are able to investigate our data at any of these three levels. Since all petri dishes were collected on the same date, we do not have to consider timing in our hierarchy. 
+## What is data hierarchy? {.unnumbered}
+
+Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as ecological scales of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit decisions to remove or retain higher order levels.
+
+## How can we group seed predation based on hierarchy? {.unnumbered}
+
+
+Grouping our data sets allows us to explore the varying levels with which we collected data. For example, the seed predation data set has three levels: band (1-10), quadrat (1-3), and quadrat ID (1-30). Within this hierarchy, we are able to investigate our data at any of these three levels. Since all seeds were collected on the same date, we do not have to consider timing in our hierarchy. 
 
 In this section, we will group the cleaned seed data set by differnt variable and collect summary statistics for plotting. 
+
+## Grouping our data {.unnumbered}
+
+First, we will summarize our data set without any grouping variables. This will show us the summary stats of the whole data set. Additionally, I will be saving each group I make as a new variable so we can then plot them.
+
+```{r}
+overall_summary <- final_full_seed %>% 
+    summarize(mean_dish = mean(predation_dish),
+    sd_dish = sd(predation_dish),
+    mean_stick = mean(predation_stick),
+    sd_stick = sd(predation_stick))
+
+overall_summary
+
+```
+
+
+
+
+Now we will group by band, which is the highest-level variable. After grouping, using the summarize function, we will collect the means and standard deviations of predation. Since band and elevation are synomyms with different values, I can group by both of them to retain the elevation values in my new data frame. 
+
+```{r}
+band_summary <- final_full_seed %>% 
+    group_by(band, el_m) %>% 
+    summarize(mean_dish = mean(predation_dish),
+    sd_dish = sd(predation_dish),
+    mean_stick = mean(predation_stick),
+    sd_stick = sd(predation_stick))
+
+band_summary
+```
+
+```{r}
+final_full_seed %>% 
+    group_by(Q)%>% # Q does not tell us anything 
+    summarize(mean_dish = mean(predation_dish),
+    sd_dish = sd(predation_dish),
+    mean_stick = mean(predation_stick),
+    sd_stick = sd(predation_stick))
+
+```
+
 

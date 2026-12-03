@@ -411,10 +411,26 @@ To do this, I will first subtract the chewed seeds form the seeds left behind (p
 
 We conducted a glue assay to confirm that missing seeds were likely removed by a seed predator. So, we will consider missing seeds in our summation of predation.
 
-Also, I am going to move these rows to the front as I make changes so I can view them. 
+Also, I am going to move these rows to the front as I make changes so I can view them before I save the df. 
 
 :::
 
+
+```{r}
+cleaned_seed %>% 
+    mutate(present.dish_count = case_when(Quadrat_ID == 629 ~ 2, .default = present.dish_count)) %>% 
+    rename(pres_d_ct = present.dish_count,
+    pres_st_ct = present.stick_count) %>% 
+  mutate(dish_without_pred = pres_d_ct - chewed_d_ct,
+    stick_without_pred = pres_st_ct - chewed_st_ct) %>% 
+  mutate(predation_dish = 10-dish_without_pred,
+    predation_stick = 10-stick_without_pred) %>%
+  relocate(dish_without_pred, predation_dish, stick_without_pred, predation_stick)
+
+```
+
+
+We will now save these changes to a new data frame. This data frame is named final_full_seed becuase it contains all of the information we may be interested in. 
 
 ```{r}
 final_full_seed <- cleaned_seed %>% 
@@ -429,9 +445,6 @@ final_full_seed <- cleaned_seed %>%
 
 ```
 
-
-
-We will now save these changes to a new data frame. This data frame is named final_full_seed becuase it contains all of the information we may be interested in. 
 
 
  In the next section, we will start some grouping by hierarchy and data visulaization. 
