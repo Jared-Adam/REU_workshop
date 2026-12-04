@@ -270,7 +270,7 @@ background: #FF527A;
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1"><section id="exploring-hierarchy-in-our-data-sets" class="level1 unnumbered"><h1 class="unnumbered">Exploring hierarchy in our data set(s)</h1>
 <section id="what-is-data-hierarchy" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="what-is-data-hierarchy">What is data hierarchy?</h2>
-<p>Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as ecological scales of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit decisions to remove or retain higher order levels.</p>
+<p>Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as <strong>ecological scales</strong> of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit or explicit decisions to remove or retain higher-order levels.</p>
 </section><section id="how-can-we-group-seed-predation-based-on-hierarchy" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="how-can-we-group-seed-predation-based-on-hierarchy">How can we group seed predation based on hierarchy?</h2>
 <p>Grouping our data sets allows us to explore the levels with which we collected data. For example, the seed predation data set has two levels: band (1-10) and quadrat ID (1-30). Since all seeds were collected on the same date, we do not have to consider timing in our hierarchy.</p>
 <p>In this section, we will group the cleaned seed data set and collect summary statistics for plotting.</p>
@@ -292,7 +292,7 @@ background: #FF527A;
 </div>
 </div>
 </div>
-<p>Now we will group by band, which is the highest-level variable. After grouping, using the summarize function, we will collect the means and standard deviations of predation.</p>
+<p>Now we will group by band, which is the highest-level variable. After grouping, using the summarise() function, we will collect the means and standard deviations of predation.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -303,7 +303,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Note that when I use a grouping variable, I lose the other information, some of which may be pertinent.</p>
+<p>When I use a grouping variable, I lose the other information, some of which may be pertinent.</p>
 </div>
 </div>
 <div class="cell">
@@ -322,7 +322,7 @@ Note
 </div>
 </div>
 </section><section id="retaining-desired-information" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="retaining-desired-information">Retaining desired information</h2>
-<p>I still want to keep elevation in my data set since I to plot by elevation. So, how do I retain that variable?</p>
+<p>I still want to keep elevation in my data set since I want to plot by elevation. So, how do I retain that variable?</p>
 <p>Since band and elevation are synomyms with different values, I can group by both of them to retain the elevation values in my new data frame.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">final_full_seed</span> <span class="op">%&gt;%</span> </span>
@@ -347,7 +347,7 @@ Note
 </div>
 </div>
 </div>
-<p>In the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarize function to retain elevation.</p>
+<p>In the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarise() function to retain elevation.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -933,7 +933,7 @@ Tip
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## What is data hierarchy? {.unnumbered}</span></span>
 <span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as ecological scales of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit decisions to remove or retain higher order levels.</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as **ecological scales** of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit or explicit decisions to remove or retain higher-order levels.</span>
 <span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## How can we group seed predation based on hierarchy? {.unnumbered}</span></span>
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
@@ -958,12 +958,12 @@ Tip
 <span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>Now we will group by band, which is the highest-level variable. After grouping, using the summarize function, we will collect the means and standard deviations of predation. </span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>Now we will group by band, which is the highest-level variable. After grouping, using the summarise() function, we will collect the means and standard deviations of predation. </span>
 <span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>Note that when I use a grouping variable, I lose the other information, some of which may be pertinent. </span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>When I use a grouping variable, I lose the other information, some of which may be pertinent. </span>
 <span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a></span>
@@ -981,7 +981,7 @@ Tip
 <span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a><span class="fu">## Retaining desired information {.unnumbered}</span></span>
 <span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a>I still want to keep elevation in my data set since I to plot by elevation. So, how do I retain that variable?</span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a>I still want to keep elevation in my data set since I want to plot by elevation. So, how do I retain that variable?</span>
 <span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a>Since band and elevation are synomyms with different values, I can group by both of them to retain the elevation values in my new data frame. </span>
 <span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a></span>
@@ -997,7 +997,7 @@ Tip
 <span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a>In the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarize function to retain elevation. </span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a>In the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarise() function to retain elevation. </span>
 <span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
@@ -1025,9 +1025,12 @@ Tip
 <span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a>board <span class="ot">&lt;-</span> <span class="fu">board_folder</span>(<span class="st">"data_cache"</span>)</span>
 <span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a>board <span class="sc">%&gt;%</span> </span>
 <span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pin_write</span>(band_summary, <span class="at">name =</span> <span class="st">"band_summary"</span>)</span>
-<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a>board <span class="sc">%&gt;%</span> </span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pin_write</span>(overall_summary, <span class="at">name =</span> <span class="st">"overall_summary"</span>)</span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a>board <span class="sc">%&gt;%</span> </span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pin_write</span>(final_full_seed, <span class="at">name =</span> <span class="st">"final_full_seed"</span>)</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

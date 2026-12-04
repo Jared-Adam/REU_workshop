@@ -77,7 +77,7 @@
   {
     "objectID": "intro_easy.html",
     "href": "intro_easy.html",
-    "title": "2  What can R do?",
+    "title": "\n2  What can R do?\n",
     "section": "",
     "text": "Water we going to do with this blank script?",
     "crumbs": [
@@ -88,7 +88,7 @@
   {
     "objectID": "intro_easy.html#r-as-a-calculator",
     "href": "intro_easy.html#r-as-a-calculator",
-    "title": "2  What can R do?",
+    "title": "\n2  What can R do?\n",
     "section": "R as a calculator",
     "text": "R as a calculator\nFirst and foremost, R can act as calculator. This can be done in either the script or the console. Note that when you do any programming within the console, it does not automatically save as it does in the script.\n\n2+2\n\n[1] 4\n\n2-2\n\n[1] 0\n\n(2+2)*2\n\n[1] 8\n\n(2+2)*2*2\n\n[1] 16\n\n(2+2)*(2*2)\n\n[1] 16",
     "crumbs": [
@@ -99,7 +99,7 @@
   {
     "objectID": "intro_easy.html#how-to-annotate-text",
     "href": "intro_easy.html#how-to-annotate-text",
-    "title": "2  What can R do?",
+    "title": "\n2  What can R do?\n",
     "section": "How to annotate text",
     "text": "How to annotate text\nWhen wiritng code, it can be very helpful to leave yourself notes as to what you are doing, thinking, or to communicate with others who may encounter the same script. To accomplish this, we use the # [pound sign]. When you want comment something out, # must preceed the code. You can also annotate at the end of a line by following code with #.\n\n#2+2\n2+2 # this adds\n\n[1] 4\n\n\n\n\n\n\n\n\nNote\n\n\n\nThe annotation that follows the 2+2 code is not reported in the output becuase R is ignoring it.",
     "crumbs": [
@@ -110,9 +110,9 @@
   {
     "objectID": "intro_easy.html#creating-objects",
     "href": "intro_easy.html#creating-objects",
-    "title": "2  What can R do?",
+    "title": "\n2  What can R do?\n",
     "section": "Creating objects",
-    "text": "Creating objects\n\nHow?\nThe first, and potentially most important, step with naming is which operator(s) to use when assigning names. There are two choices: = [equal sign] or &lt;- [less than dash]. Generally, either of these will yield the same result for naming variables.\n\nx = 1\ny &lt;- 2\n\n\n\n\n\n\n\nNote\n\n\n\nThere are some operations that do not follow this rule. We will cover this more in the future as to when we can, and cannot, use either name-assigning operator.",
+    "text": "Creating objects\nHow?\nThe first, and potentially most important, step with naming is which operator(s) to use when assigning names. There are two choices: = [equal sign] or &lt;- [less than dash]. Generally, either of these will yield the same result for naming variables.\n\nx = 1\ny &lt;- 2\n\n\n\n\n\n\n\nNote\n\n\n\nThere are some operations that do not follow this rule. We will cover this more in the future as to when we can, and cannot, use either name-assigning operator.",
     "crumbs": [
       "Section 1: Introduction",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>What can R do?</span>"
@@ -121,9 +121,9 @@
   {
     "objectID": "intro_easy.html#what-can-i-use-as-a-name",
     "href": "intro_easy.html#what-can-i-use-as-a-name",
-    "title": "2  What can R do?",
+    "title": "\n2  What can R do?\n",
     "section": "What can I use as a name?",
-    "text": "What can I use as a name?\n\nNumbers\nNumber values, such as a year, cannot preceed a name. R will ackowledge this as code and it will report an error.\n\n2026_name &lt;- x\n\nError in parse(text = input): &lt;text&gt;:1:5: unexpected input\n1: 2026_\n        ^\n\n\nHowever, numbers can follow text.\n\nname_2026 &lt;- x\n\n\n\nNaming philosophy\nAs with anything, there are guidelines (which can be ignored) that encourage imformative naming. This will become especially important the further you get into data wrangling and data frame manipulation.\n\nCamelCase\nCamelCase, as you can see, follows the concept of combining upper- and lowercase letters to distinguish a name. For example, NewDataFrame is easier to read than newdataframe.\n\nThisNameIsNice &lt;- thisnameisnotnice \n\n\n\nunder_score\nAnother popular naming philosophy is the underscore. Rather than changing the case, you separate_words_with_an_underscore. Again, it goes without saying that this_is_easier_to_read than thisiseasiertoread.\n\ncoding_is_hard_enough &lt;- letsnotmakeitharderthanithastobe\n\n\n\n\nHow informative should a name be?\nWhen it comes down to it, that is up to the author. R studio (and most IDEs) do an excellent job auto-filling object names. There is something to be said about script cleanliness, but again, this is at the authors discretion. Persaonlly, I aire on the side of short, but imformative names.\nFor example:\n\nnew_data_2026 &gt; new_data_frame_with_raw_data_2026\nloc_x_subset.1 &gt; subset_by_location_x_round_1\n\n\n\n\n\n\n\nNote\n\n\n\nAs long as you do not start your object name with a number, naming comes at the discretion of the author. However, it is important to consider future use (by you and others).",
+    "text": "What can I use as a name?\nNumbers\nNumber values, such as a year, cannot preceed a name. R will ackowledge this as code and it will report an error.\n\n2026_name &lt;- x\n\nError in parse(text = input): &lt;text&gt;:1:5: unexpected input\n1: 2026_\n        ^\n\n\nHowever, numbers can follow text.\n\nname_2026 &lt;- x\n\nNaming philosophy\nAs with anything, there are guidelines (which can be ignored) that encourage imformative naming. This will become especially important the further you get into data wrangling and data frame manipulation.\nCamelCase\nCamelCase, as you can see, follows the concept of combining upper- and lowercase letters to distinguish a name. For example, NewDataFrame is easier to read than newdataframe.\n\nThisNameIsNice &lt;- thisnameisnotnice \n\nunder_score\nAnother popular naming philosophy is the underscore. Rather than changing the case, you separate_words_with_an_underscore. Again, it goes without saying that this_is_easier_to_read than thisiseasiertoread.\n\ncoding_is_hard_enough &lt;- letsnotmakeitharderthanithastobe\n\nHow informative should a name be?\nWhen it comes down to it, that is up to the author. R studio (and most IDEs) do an excellent job auto-filling object names. There is something to be said about script cleanliness, but again, this is at the authors discretion. Persaonlly, I aire on the side of short, but imformative names.\nFor example:\n\nnew_data_2026 &gt; new_data_frame_with_raw_data_2026\nloc_x_subset.1 &gt; subset_by_location_x_round_1\n\n\n\n\n\n\n\nNote\n\n\n\nAs long as you do not start your object name with a number, naming comes at the discretion of the author. However, it is important to consider future use (by you and others).",
     "crumbs": [
       "Section 1: Introduction",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>What can R do?</span>"
@@ -132,7 +132,7 @@
   {
     "objectID": "intro_create.html",
     "href": "intro_create.html",
-    "title": "3  Types of objects",
+    "title": "\n3  Types of objects\n",
     "section": "",
     "text": "Types of objects",
     "crumbs": [
@@ -143,9 +143,9 @@
   {
     "objectID": "intro_create.html#numbers-characters-complex-oh-my.",
     "href": "intro_create.html#numbers-characters-complex-oh-my.",
-    "title": "3  Types of objects",
+    "title": "\n3  Types of objects\n",
     "section": "Numbers, characters, complex, oh my.",
-    "text": "Numbers, characters, complex, oh my.\n\nTypes of data\nIn R, there are five types of data we may enctouner. Of these five, we commonly encounter two to three, depending on what you are doing. These include: numeric, character, logical, integer, and complex.\n\nNumeric\nNumeric is for, you guessed it, numbers. Within a data frame, numeric sometimes express as “double”, but are treated the same operationally.\n\n# create a variable that is numeric  \nx &lt;- 10\n\n\n\n[1] \"numeric\"\n\n\n\n\n\n\n\n\nNote\n\n\n\nIn these code examples, the object type will print below the code. I have set it to do so using some hidden code. This will be consistent for the examples that follow below.\nIf you want to see that code, scroll to the title banner and select the &lt;/&gt; Code link on the right side.\n\n\n\n\nCharacter\nIf I wrap a number, word, or string of words with quotations, they are considered a character-type variable. When creating a character, you can use “quotation marks” or ‘apostrophes’.\n\n# create characters using three examples \nx &lt;- \"character\"\ny &lt;- '10'\nz &lt;- \"all one object\"\n\n\n\n[1] \"character\"\n\n\n[1] \"character\"\n\n\n[1] \"character\"\n\n\n\n\n\n\n\n\nCaution\n\n\n\nIf you attempt to combine a quotation mark with an apostrophe, your code will break. See the example below.\n\n\n\nbroken_name &lt;- \"x'\n\nError in parse(text = input): &lt;text&gt;:1:16: unexpected INCOMPLETE_STRING\n1: broken_name &lt;- \"x'\n2: \n                  ^\n\n\n\n\nLogical\nLogical operators comprise TRUE and FALSE statements.\n\n\n\n\n\n\nImportant\n\n\n\nWhat happens when you do not use full caps for either true or false? Copy and paste the commented code into a script and see.\n\n\n\n# assign logical values \nx &lt;- TRUE \ny &lt;- FALSE \n#x &lt;- true\n#class(true)\n\n\n\n[1] \"logical\"\n\n\n[1] \"logical\"\n\n\n\n\nInteger\nIntegers are whole numbers without any fraction or decimal part. They are denoted in R by following a number with the uppercase letter “L”.\n\n# assign an integer\nx &lt;- 10L\n\n\n\n[1] \"integer\"\n\n\n\n\nComplex numbers\nLast, but not least, is the complex number. In our day-to-day wrangling and visualization, we seldom encounter this. However, it is important to know that complex numbers exist in R.\n\n# i for imaginary \nx &lt;- 10i\n\n\n\n[1] \"complex\"",
+    "text": "Numbers, characters, complex, oh my.\nTypes of data\nIn R, there are five types of data we may enctouner. Of these five, we commonly encounter two to three, depending on what you are doing. These include: numeric, character, logical, integer, and complex.\nNumeric\nNumeric is for, you guessed it, numbers. Within a data frame, numeric sometimes express as “double”, but are treated the same operationally.\n\n# create a variable that is numeric  \nx &lt;- 10\n\n\n\n[1] \"numeric\"\n\n\n\n\n\n\n\n\nNote\n\n\n\nIn these code examples, the object type will print below the code. I have set it to do so using some hidden code. This will be consistent for the examples that follow below.\nIf you want to see that code, scroll to the title banner and select the &lt;/&gt; Code link on the right side.\n\n\nCharacter\nIf I wrap a number, word, or string of words with quotations, they are considered a character-type variable. When creating a character, you can use “quotation marks” or ‘apostrophes’.\n\n# create characters using three examples \nx &lt;- \"character\"\ny &lt;- '10'\nz &lt;- \"all one object\"\n\n\n\n[1] \"character\"\n\n\n[1] \"character\"\n\n\n[1] \"character\"\n\n\n\n\n\n\n\n\nCaution\n\n\n\nIf you attempt to combine a quotation mark with an apostrophe, your code will break. See the example below.\n\n\n\nbroken_name &lt;- \"x'\n\nError in parse(text = input): &lt;text&gt;:1:16: unexpected INCOMPLETE_STRING\n1: broken_name &lt;- \"x'\n2: \n                  ^\n\n\nLogical\nLogical operators comprise TRUE and FALSE statements.\n\n\n\n\n\n\nImportant\n\n\n\nWhat happens when you do not use full caps for either true or false? Copy and paste the commented code into a script and see.\n\n\n\n# assign logical values \nx &lt;- TRUE \ny &lt;- FALSE \n#x &lt;- true\n#class(true)\n\n\n\n[1] \"logical\"\n\n\n[1] \"logical\"\n\n\nInteger\nIntegers are whole numbers without any fraction or decimal part. They are denoted in R by following a number with the uppercase letter “L”.\n\n# assign an integer\nx &lt;- 10L\n\n\n\n[1] \"integer\"\n\n\nComplex numbers\nLast, but not least, is the complex number. In our day-to-day wrangling and visualization, we seldom encounter this. However, it is important to know that complex numbers exist in R.\n\n# i for imaginary \nx &lt;- 10i\n\n\n\n[1] \"complex\"",
     "crumbs": [
       "Section 1: Introduction",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Types of objects</span>"
@@ -154,7 +154,7 @@
   {
     "objectID": "intro_functions.html",
     "href": "intro_functions.html",
-    "title": "4  Functionality with functions",
+    "title": "\n4  Functionality with functions\n",
     "section": "",
     "text": "What is a function?",
     "crumbs": [
@@ -165,7 +165,7 @@
   {
     "objectID": "intro_functions.html#base-r-and-some-built-in-functions",
     "href": "intro_functions.html#base-r-and-some-built-in-functions",
-    "title": "4  Functionality with functions",
+    "title": "\n4  Functionality with functions\n",
     "section": "Base R and some built in functions",
     "text": "Base R and some built in functions\nFunctions are reusable blocks of code designed for a specific task, such as arithmetic. R comes with thousands of ready-to-use functions. Some of these include, mean, max, min, colnames, rm (remove), and the list goes on. When we want to use a function, we type the function name and add parentheses at the end, like so: mean(). The object we would like to manipulate with the funciton then goes inside the parentheses. Here is a link of base R functions.\nFor example:\n\nx &lt;- c(1,2,3,4,5,6)\nmean(x)\n\n[1] 3.5\n\n\nFor arithmetic functions, we can also add raw values.\n\nmean(c(1,2,3,4,5,6))\n\n[1] 3.5",
     "crumbs": [
@@ -176,7 +176,7 @@
   {
     "objectID": "intro_functions.html#calling-for-help",
     "href": "intro_functions.html#calling-for-help",
-    "title": "4  Functionality with functions",
+    "title": "\n4  Functionality with functions\n",
     "section": "Calling for help",
     "text": "Calling for help\nNow, let’s say we would like to work with a function and do not know what it does or if it is the right choice for the task at hand. In R-studio, we can ask for help! If you preceed a function with a quesiton mark [?], a help sheet with code examples will be provided. Run the code below in your session and take a look!\n\n?mean",
     "crumbs": [
@@ -187,7 +187,7 @@
   {
     "objectID": "intro_functions.html#obtaining-functions-from-packages",
     "href": "intro_functions.html#obtaining-functions-from-packages",
-    "title": "4  Functionality with functions",
+    "title": "\n4  Functionality with functions\n",
     "section": "Obtaining functions from packages",
     "text": "Obtaining functions from packages\nOk great, we can calculate the mean and ask for help. But, what if base R does not have the function we want? You’re in luck!\nThere are many many more functions that can be called, but first we have to download the package where these functions reside. A package is exactly what it sounds like. They are boxes of functions, usually designed for specific tasks, that are free for all to download and use.\nWhen we want to call in a package, we must first download it using the install.packages function. After this finishes downloading, we must then call the package into our working session using the library function.\n\n\n\n\n\n\nNote\n\n\n\nYou only have to install a package once! But, every time you restart your R session, you must use the library function to call it into your working session.\n\n\nLet’s download two packages: dplyr and ggplot2.\nRun the code below in your session.\n\ninstall.packages(\"dplyr\")\ninstall.packages(\"ggplot2\")\n\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n\n\n\n\n\nNote\n\n\n\nNote that when using install.packages the package name must be in quotation marks, but when using library, it does not.",
     "crumbs": [
@@ -255,7 +255,7 @@
     "href": "seed_hieracrhy.html#what-is-data-hierarchy",
     "title": "\n7  Hierarchy in our data\n",
     "section": "What is data hierarchy?",
-    "text": "What is data hierarchy?\nHieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as ecological scales of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit decisions to remove or retain higher order levels.",
+    "text": "What is data hierarchy?\nHieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as ecological scales of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit or explicit decisions to remove or retain higher-order levels.",
     "crumbs": [
       "Section 3: Seed predation",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Hierarchy in our data</span>"
@@ -277,7 +277,7 @@
     "href": "seed_hieracrhy.html#grouping-our-data",
     "title": "\n7  Hierarchy in our data\n",
     "section": "Grouping our data",
-    "text": "Grouping our data\nFirst, we will summarise our data set without any grouping variables. This will show us the summary stats of the whole data set. Additionally, I will be saving each group I make as a new variable so we can then plot them.\n\noverall_summary &lt;- final_full_seed %&gt;% \n    summarise(mean_dish = mean(predation_dish),\n    sd_dish = sd(predation_dish),\n    mean_stick = mean(predation_stick),\n    sd_stick = sd(predation_stick))\n\noverall_summary\n\n\n  \n\n\n\nNow we will group by band, which is the highest-level variable. After grouping, using the summarize function, we will collect the means and standard deviations of predation.\n\n\n\n\n\n\nNote\n\n\n\nNote that when I use a grouping variable, I lose the other information, some of which may be pertinent.\n\n\n\nfinal_full_seed %&gt;% \n    group_by(band) %&gt;% \n    summarise(mean_dish = mean(predation_dish),\n    sd_dish = sd(predation_dish),\n    mean_stick = mean(predation_stick),\n    sd_stick = sd(predation_stick))",
+    "text": "Grouping our data\nFirst, we will summarise our data set without any grouping variables. This will show us the summary stats of the whole data set. Additionally, I will be saving each group I make as a new variable so we can then plot them.\n\noverall_summary &lt;- final_full_seed %&gt;% \n    summarise(mean_dish = mean(predation_dish),\n    sd_dish = sd(predation_dish),\n    mean_stick = mean(predation_stick),\n    sd_stick = sd(predation_stick))\n\noverall_summary\n\n\n  \n\n\n\nNow we will group by band, which is the highest-level variable. After grouping, using the summarise() function, we will collect the means and standard deviations of predation.\n\n\n\n\n\n\nNote\n\n\n\nWhen I use a grouping variable, I lose the other information, some of which may be pertinent.\n\n\n\nfinal_full_seed %&gt;% \n    group_by(band) %&gt;% \n    summarise(mean_dish = mean(predation_dish),\n    sd_dish = sd(predation_dish),\n    mean_stick = mean(predation_stick),\n    sd_stick = sd(predation_stick))",
     "crumbs": [
       "Section 3: Seed predation",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Hierarchy in our data</span>"
@@ -288,7 +288,7 @@
     "href": "seed_hieracrhy.html#retaining-desired-information",
     "title": "\n7  Hierarchy in our data\n",
     "section": "Retaining desired information",
-    "text": "Retaining desired information\nI still want to keep elevation in my data set since I to plot by elevation. So, how do I retain that variable?\nSince band and elevation are synomyms with different values, I can group by both of them to retain the elevation values in my new data frame.\n\nfinal_full_seed %&gt;% \n    group_by(band, el_m) %&gt;% \n    summarise(mean_dish = mean(predation_dish),\n    sd_dish = sd(predation_dish),\n    mean_stick = mean(predation_stick),\n    sd_stick = sd(predation_stick))\n\n`summarise()` has regrouped the output.\nℹ Summaries were computed grouped by band and el_m.\nℹ Output is grouped by band.\nℹ Use `summarise(.groups = \"drop_last\")` to silence this message.\nℹ Use `summarise(.by = c(band, el_m))` for per-operation grouping\n  (`?dplyr::dplyr_by`) instead.\n\n\n\n  \n\n\n\nIn the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarize function to retain elevation.\n\n\n\n\n\n\nTip\n\n\n\nWhat this elevation-retention code does is creates a new column for every first instance of elevation per the grouping variable, band. Thus, we can retain any information we want and still group our data set to the level of interest.\n\n\n\nband_summary &lt;- final_full_seed %&gt;% \n    group_by(band) %&gt;% \n    summarize(mean_dish = mean(predation_dish),\n    sd_dish = sd(predation_dish),\n    mean_stick = mean(predation_stick),\n    sd_stick = sd(predation_stick),\n    elevation = first(el_m))",
+    "text": "Retaining desired information\nI still want to keep elevation in my data set since I want to plot by elevation. So, how do I retain that variable?\nSince band and elevation are synomyms with different values, I can group by both of them to retain the elevation values in my new data frame.\n\nfinal_full_seed %&gt;% \n    group_by(band, el_m) %&gt;% \n    summarise(mean_dish = mean(predation_dish),\n    sd_dish = sd(predation_dish),\n    mean_stick = mean(predation_stick),\n    sd_stick = sd(predation_stick))\n\n`summarise()` has regrouped the output.\nℹ Summaries were computed grouped by band and el_m.\nℹ Output is grouped by band.\nℹ Use `summarise(.groups = \"drop_last\")` to silence this message.\nℹ Use `summarise(.by = c(band, el_m))` for per-operation grouping\n  (`?dplyr::dplyr_by`) instead.\n\n\n\n  \n\n\n\nIn the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarise() function to retain elevation.\n\n\n\n\n\n\nTip\n\n\n\nWhat this elevation-retention code does is creates a new column for every first instance of elevation per the grouping variable, band. Thus, we can retain any information we want and still group our data set to the level of interest.\n\n\n\nband_summary &lt;- final_full_seed %&gt;% \n    group_by(band) %&gt;% \n    summarize(mean_dish = mean(predation_dish),\n    sd_dish = sd(predation_dish),\n    mean_stick = mean(predation_stick),\n    sd_stick = sd(predation_stick),\n    elevation = first(el_m))",
     "crumbs": [
       "Section 3: Seed predation",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Hierarchy in our data</span>"
