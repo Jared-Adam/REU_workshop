@@ -21,7 +21,7 @@ final_full_seed <- board  %>%
 
 ## What is data hierarchy? {.unnumbered}
 
-Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as ecological scales of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit decisions to remove or retain higher order levels.
+Hieracrhy refers to a systematic organization of data. We often think of different levels, such as field sites, sampling dates, quadrats, and individuals. Similar to the Russian-nesting doll analogy, these levels of data are nested into each other in a systematic way. Thus, hierarchies let you roll up or down in levels to answer different questions. We can also think of these levels as **ecological scales** of data. For example, I can evaluate seed predation by sampling date or by individual, as long as my levels are clearly defined. Additionally, I can group by lower-levels, like quadrat, and make implicit or explicit decisions to remove or retain higher-order levels.
 
 ## How can we group seed predation based on hierarchy? {.unnumbered}
 
@@ -46,12 +46,12 @@ overall_summary
 ```
 
 
-Now we will group by band, which is the highest-level variable. After grouping, using the summarize function, we will collect the means and standard deviations of predation. 
+Now we will group by band, which is the highest-level variable. After grouping, using the summarise() function, we will collect the means and standard deviations of predation. 
 
 
 ::: {.callout-note}
 
-Note that when I use a grouping variable, I lose the other information, some of which may be pertinent. 
+When I use a grouping variable, I lose the other information, some of which may be pertinent. 
 
 :::
 
@@ -69,7 +69,7 @@ final_full_seed %>%
 
 ## Retaining desired information {.unnumbered}
 
-I still want to keep elevation in my data set since I to plot by elevation. So, how do I retain that variable?
+I still want to keep elevation in my data set since I want to plot by elevation. So, how do I retain that variable?
 
 Since band and elevation are synomyms with different values, I can group by both of them to retain the elevation values in my new data frame. 
 
@@ -85,7 +85,7 @@ final_full_seed %>%
 
 
 
-In the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarize function to retain elevation. 
+In the event band and elevation were not synonyms, but I still wanted to retain elevation, I can add another line of code to the summarise() function to retain elevation. 
 
 
 ::: {.callout-tip}
@@ -113,7 +113,10 @@ band_summary <- final_full_seed %>%
 board <- board_folder("data_cache")
 board %>% 
     pin_write(band_summary, name = "band_summary")
-
+board %>% 
+    pin_write(overall_summary, name = "overall_summary")
+board %>% 
+    pin_write(final_full_seed, name = "final_full_seed")
 ```
 
 

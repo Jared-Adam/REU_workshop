@@ -1321,7 +1321,7 @@ Note
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exploring a data set collected by Sam and Aya {.unnumbered}</span></span>
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>In this section, we will use the tools from the previous dplyr section to clean a data set collected this past summer. To evaluate seed predation by arthopods, Sam and Aya placed petri dishes and sticks in the field with one seed glued to each. They did this at 30 locations across 10 elevations. I artificially planted errors in their data set so we could work through cleaning it with dplyr. </span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>In this section, we will use the tools from the previous dplyr section to clean a data set collected this past summer. To evaluate seed predation by arthopods, Sam and Aya placed petri dishes and sticks in the field with one seed glued to each. They did this at 30 locations across 10 elevations, whcih are referred to as bands. I artificially planted errors in their data set so we could work through cleaning it with dplyr. </span>
 <span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### Cleaning a dirty data set {.unnumbered}</span></span>
 <span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
@@ -1331,461 +1331,456 @@ Note
 <span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
 <span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
 <span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pins"</span>, <span class="at">repos =</span> <span class="st">"https://r-project.org"</span>)</span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pins)</span>
-<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"janitor"</span>)</span>
-<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"here"</span>)</span>
-<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: false</span></span>
-<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
-<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
-<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a>Now, we will bring in our data set. I use the the here() package for bringing in data. </span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"janitor"</span>)</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"here"</span>)</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pins)</span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: false</span></span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a>Now, we will bring in our data set. I use the the here() package for bringing in data. </span>
+<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>teaching_seed.dir <span class="ot">&lt;-</span> <span class="fu">here</span>(<span class="st">'Data'</span>, <span class="st">'2026-10-28_TeachingDF.csv'</span>) </span>
+<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>raw_df <span class="ot">=</span> <span class="fu">as_tibble</span>(<span class="fu">read.csv</span>(teaching_seed.dir))</span>
+<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-46"><a href="#cb24-46" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a>teaching_seed.dir <span class="ot">&lt;-</span> <span class="fu">here</span>(<span class="st">'Data'</span>, <span class="st">'2026-10-28_TeachingDF.csv'</span>) </span>
-<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a>raw_df <span class="ot">=</span> <span class="fu">as_tibble</span>(<span class="fu">read.csv</span>(teaching_seed.dir))</span>
-<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a>We does this data frame look like?</span>
-<span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>raw_df</span>
-<span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-59"><a href="#cb24-59" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where do we begin? {.unnumbered}</span></span>
-<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a>After looking at that output, it is clear there are errors with this data frame. The question is, where do you get started? </span>
+<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a>We does this data frame look like?</span>
+<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a>raw_df</span>
+<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where do we begin? {.unnumbered}</span></span>
+<span id="cb24-53"><a href="#cb24-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-54"><a href="#cb24-54" aria-hidden="true" tabindex="-1"></a>After looking at that output, it is clear there are errors in this data frame. The question is, where do we get started? </span>
+<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>While there is no right answer to this, I tend to work left to right and clean as I go. Additionally, I seldom save my changes as a new object unitl I know all have worked.  </span>
+<span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a><span class="fu">### Date {.unnumbered}</span></span>
+<span id="cb24-59"><a href="#cb24-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>There are some immediate issues with the date that stand out. First, the year is abbreviated, which means using a date-converting funciton may not work. Second, on lines 4-7, the dates are seemingly random numbers. And third, the date is a character, rather than a date. We will address these issues in this order and with each change, add a new line of code to see the workflow grow. </span>
+<span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a>While there is no right answer to this, I tend to work left to right and clean as I go. Additionally, I seldom save my changes as a new object unitl I know all have worked. This will change when it comes time to summarise our data frame. </span>
+<span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expanding the abbreviation of year {.unnumbered}</span></span>
 <span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a><span class="fu">### Date {.unnumbered}</span></span>
+<span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a>Using mutate() and str_replace_all(), we will change the year to have four digits. </span>
 <span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-67"><a href="#cb24-67" aria-hidden="true" tabindex="-1"></a>There are some immedaite issues with the date that stand out. First, the year is abbreviated, which means using a date-converting funciton may not work. Second, on lines 4-7, the dates are seemingly random numbers. And third, the date is a character, rather than a date. We will address these issues in this order and with each change, add a new line of code to see the workflow grow. </span>
-<span id="cb24-68"><a href="#cb24-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-69"><a href="#cb24-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-70"><a href="#cb24-70" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Expanding the abbreviation of year {.unnumbered}</span></span>
+<span id="cb24-69"><a href="#cb24-69" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-70"><a href="#cb24-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
 <span id="cb24-71"><a href="#cb24-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-72"><a href="#cb24-72" aria-hidden="true" tabindex="-1"></a>Using mutate and str_replace_all, we will change the year to have four digits. </span>
-<span id="cb24-73"><a href="#cb24-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-76"><a href="#cb24-76" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-77"><a href="#cb24-77" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-78"><a href="#cb24-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-79"><a href="#cb24-79" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-80"><a href="#cb24-80" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-81"><a href="#cb24-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) </span>
-<span id="cb24-82"><a href="#cb24-82" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-72"><a href="#cb24-72" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-73"><a href="#cb24-73" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-74"><a href="#cb24-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) </span>
+<span id="cb24-75"><a href="#cb24-75" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-76"><a href="#cb24-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-77"><a href="#cb24-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-78"><a href="#cb24-78" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb24-79"><a href="#cb24-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-80"><a href="#cb24-80" aria-hidden="true" tabindex="-1"></a>In the date-abbrevaition remedy code I am not creating a new column. Rather, I am keeping the column name the same and just changing what is there. </span>
+<span id="cb24-81"><a href="#cb24-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-82"><a href="#cb24-82" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-83"><a href="#cb24-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-84"><a href="#cb24-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-85"><a href="#cb24-85" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb24-86"><a href="#cb24-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-87"><a href="#cb24-87" aria-hidden="true" tabindex="-1"></a>In the date-abbrevaition remedy code I am not creating a new column. Rather, I am keeping the column name the same and just changing what is there. </span>
-<span id="cb24-88"><a href="#cb24-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-89"><a href="#cb24-89" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-90"><a href="#cb24-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-91"><a href="#cb24-91" aria-hidden="true" tabindex="-1"></a><span class="fu">#### What are those random numbers in lines 4-7? {.unnumbered}</span></span>
-<span id="cb24-92"><a href="#cb24-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-93"><a href="#cb24-93" aria-hidden="true" tabindex="-1"></a>Excel date formatting can be finciy, and sometimes it does not correctly interpret our dates as dates. However, this does not mean that it is totally incorrect, it is just not showing us the date how we expected. What did I mean by that? Well, Excel started recording dates on 1899-12-30. So, when Excel shoots out a number like, "46232", into a date column, it is providing the number of days since the first instance of an Excel date, way back in 1899. Know this, however, does not solve the problem. But, we are in luck! Using the **excel_numeric_to_date()** function, we can convert these numbers to a date format. </span>
-<span id="cb24-94"><a href="#cb24-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-95"><a href="#cb24-95" aria-hidden="true" tabindex="-1"></a>To accomplish this, I need the value to be numeric, rather than a character. While my data set is small and I can easily scroll and see how many instances of the incorrect date are present, I will opt to not do that. Rather, I will convert my date column to numeric and store it as a new variable. This will keep the original date column but then only show me the dates of the numeric Excel date value. </span>
-<span id="cb24-96"><a href="#cb24-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-99"><a href="#cb24-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-100"><a href="#cb24-100" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-101"><a href="#cb24-101" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-102"><a href="#cb24-102" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-103"><a href="#cb24-103" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-104"><a href="#cb24-104" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="co"># new</span></span>
-<span id="cb24-105"><a href="#cb24-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-84"><a href="#cb24-84" aria-hidden="true" tabindex="-1"></a><span class="fu">#### What are those random numbers in lines 4-7? {.unnumbered}</span></span>
+<span id="cb24-85"><a href="#cb24-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-86"><a href="#cb24-86" aria-hidden="true" tabindex="-1"></a>Excel date formatting can be finciy, and sometimes it does not correctly interpret our dates how we intend. However, this does not mean that it is totally incorrect, it is just not showing us the value we expected. What did I mean by that? Well, Excel started recording dates on 1899-12-30. So, when Excel shoots out a number like, "46232", into a date column, it is providing the number of days since the first instance of an Excel date, way back in 1899. Knowing this, however, does not solve the problem. But, we are in luck! Using the **excel_numeric_to_date()** function, we can convert these numbers to a date format. </span>
+<span id="cb24-87"><a href="#cb24-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-88"><a href="#cb24-88" aria-hidden="true" tabindex="-1"></a>To accomplish this, I need the value to be numeric, rather than a character. Also, while my data set is small and I can easily scroll and see how many instances of the incorrect date are present, I will opt to not do that. Rather, I will convert my date column to numeric and store it as a new variable. This will keep the original date column but then only show me the dates of the numeric Excel date value. </span>
+<span id="cb24-89"><a href="#cb24-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-92"><a href="#cb24-92" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-93"><a href="#cb24-93" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb24-94"><a href="#cb24-94" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-95"><a href="#cb24-95" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-96"><a href="#cb24-96" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-97"><a href="#cb24-97" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="co"># new</span></span>
+<span id="cb24-98"><a href="#cb24-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-99"><a href="#cb24-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-100"><a href="#cb24-100" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-101"><a href="#cb24-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-102"><a href="#cb24-102" aria-hidden="true" tabindex="-1"></a>Now that I have extracted what the dates should be, I can change them and turn them into dates using the as.Date() function.  </span>
+<span id="cb24-103"><a href="#cb24-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-104"><a href="#cb24-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-105"><a href="#cb24-105" aria-hidden="true" tabindex="-1"></a>::: {.callout-caution}</span>
 <span id="cb24-106"><a href="#cb24-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-107"><a href="#cb24-107" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-107"><a href="#cb24-107" aria-hidden="true" tabindex="-1"></a>In the as.Date() function, I use the format month/day/year. This is not the format I want the date to be, but the current format of the column so the function knows how to organize the date variable. </span>
 <span id="cb24-108"><a href="#cb24-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-109"><a href="#cb24-109" aria-hidden="true" tabindex="-1"></a>Now that I have extracted what the dates should be, I can change them and turn them into dates using the as.Date() function.  </span>
+<span id="cb24-109"><a href="#cb24-109" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-110"><a href="#cb24-110" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-111"><a href="#cb24-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-112"><a href="#cb24-112" aria-hidden="true" tabindex="-1"></a>::: {.callout-caution}</span>
-<span id="cb24-113"><a href="#cb24-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-114"><a href="#cb24-114" aria-hidden="true" tabindex="-1"></a>In the as.Date() function, I use the format month/day/year. This is not the format I want the date to be, but the current format of the column so the function knows how to organize the date variable. </span>
-<span id="cb24-115"><a href="#cb24-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-116"><a href="#cb24-116" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-117"><a href="#cb24-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-112"><a href="#cb24-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-113"><a href="#cb24-113" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb24-114"><a href="#cb24-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-115"><a href="#cb24-115" aria-hidden="true" tabindex="-1"></a>Note that I am keeping the line of code where I determine what the date should be, but then removing that column with the select() function at the end of this block. By doing this, I can keep track of changes as they are made without needing to permanentely save them. </span>
+<span id="cb24-116"><a href="#cb24-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-117"><a href="#cb24-117" aria-hidden="true" tabindex="-1"></a>Alternatively, you can run this code separate from the main chunk and interpret what must be changed. </span>
 <span id="cb24-118"><a href="#cb24-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-119"><a href="#cb24-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-120"><a href="#cb24-120" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb24-121"><a href="#cb24-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-122"><a href="#cb24-122" aria-hidden="true" tabindex="-1"></a>Note that I am keeping the line of code where I determine what the date should be, but then removing that column with the select() function at the end of this block. By doing this, I can keep track of changes as they are made without needing to permanentely save them. </span>
-<span id="cb24-123"><a href="#cb24-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-124"><a href="#cb24-124" aria-hidden="true" tabindex="-1"></a>Alternatively, you can run this code separate from the main chunk and interpret what must be changed. </span>
-<span id="cb24-125"><a href="#cb24-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-126"><a href="#cb24-126" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-127"><a href="#cb24-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-128"><a href="#cb24-128" aria-hidden="true" tabindex="-1"></a><span class="fu">#### The date code all in one chunk {.unnumbered}</span></span>
-<span id="cb24-129"><a href="#cb24-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-132"><a href="#cb24-132" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-133"><a href="#cb24-133" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-134"><a href="#cb24-134" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-135"><a href="#cb24-135" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-136"><a href="#cb24-136" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-137"><a href="#cb24-137" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-138"><a href="#cb24-138" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> <span class="co"># new</span></span>
-<span id="cb24-139"><a href="#cb24-139" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>, <span class="co"># new</span></span>
-<span id="cb24-140"><a href="#cb24-140" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in), <span class="co"># new</span></span>
-<span id="cb24-141"><a href="#cb24-141" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>), <span class="co"># new</span></span>
-<span id="cb24-142"><a href="#cb24-142" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span>  <span class="co"># new</span></span>
-<span id="cb24-143"><a href="#cb24-143" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>)</span>
-<span id="cb24-144"><a href="#cb24-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-145"><a href="#cb24-145" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-146"><a href="#cb24-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-147"><a href="#cb24-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-148"><a href="#cb24-148" aria-hidden="true" tabindex="-1"></a><span class="fu">#### The date code in separate chunks {.unnumbered}</span></span>
-<span id="cb24-149"><a href="#cb24-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-152"><a href="#cb24-152" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-153"><a href="#cb24-153" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-154"><a href="#cb24-154" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-155"><a href="#cb24-155" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-156"><a href="#cb24-156" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(new_er_date) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-157"><a href="#cb24-157" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>))</span>
-<span id="cb24-158"><a href="#cb24-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-159"><a href="#cb24-159" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-160"><a href="#cb24-160" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-161"><a href="#cb24-161" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-162"><a href="#cb24-162" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-163"><a href="#cb24-163" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
-<span id="cb24-164"><a href="#cb24-164" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
-<span id="cb24-165"><a href="#cb24-165" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
-<span id="cb24-166"><a href="#cb24-166" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-167"><a href="#cb24-167" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>)</span>
+<span id="cb24-119"><a href="#cb24-119" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb24-120"><a href="#cb24-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-121"><a href="#cb24-121" aria-hidden="true" tabindex="-1"></a><span class="fu">#### The date code all in one chunk {.unnumbered}</span></span>
+<span id="cb24-122"><a href="#cb24-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-125"><a href="#cb24-125" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-126"><a href="#cb24-126" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb24-127"><a href="#cb24-127" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-128"><a href="#cb24-128" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-129"><a href="#cb24-129" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-130"><a href="#cb24-130" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-131"><a href="#cb24-131" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> <span class="co"># new</span></span>
+<span id="cb24-132"><a href="#cb24-132" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>, <span class="co"># new</span></span>
+<span id="cb24-133"><a href="#cb24-133" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in), <span class="co"># new</span></span>
+<span id="cb24-134"><a href="#cb24-134" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>), <span class="co"># new</span></span>
+<span id="cb24-135"><a href="#cb24-135" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span>  <span class="co"># new</span></span>
+<span id="cb24-136"><a href="#cb24-136" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>)</span>
+<span id="cb24-137"><a href="#cb24-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-138"><a href="#cb24-138" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-139"><a href="#cb24-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-140"><a href="#cb24-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-141"><a href="#cb24-141" aria-hidden="true" tabindex="-1"></a><span class="fu">#### The date code in separate chunks {.unnumbered}</span></span>
+<span id="cb24-142"><a href="#cb24-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-145"><a href="#cb24-145" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-146"><a href="#cb24-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb24-147"><a href="#cb24-147" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-148"><a href="#cb24-148" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-149"><a href="#cb24-149" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(new_er_date) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-150"><a href="#cb24-150" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>))</span>
+<span id="cb24-151"><a href="#cb24-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-152"><a href="#cb24-152" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-153"><a href="#cb24-153" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-154"><a href="#cb24-154" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-155"><a href="#cb24-155" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-156"><a href="#cb24-156" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
+<span id="cb24-157"><a href="#cb24-157" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
+<span id="cb24-158"><a href="#cb24-158" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
+<span id="cb24-159"><a href="#cb24-159" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-160"><a href="#cb24-160" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>)</span>
+<span id="cb24-161"><a href="#cb24-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-162"><a href="#cb24-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-163"><a href="#cb24-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-164"><a href="#cb24-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-165"><a href="#cb24-165" aria-hidden="true" tabindex="-1"></a><span class="fu">### NAs in band {.unnumbered}</span></span>
+<span id="cb24-166"><a href="#cb24-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-167"><a href="#cb24-167" aria-hidden="true" tabindex="-1"></a>The first thing we should do is determine how many NAs are present in this column. Since our data frame is short, we can print the whole thing and scroll. If our data frame was long, doom scrolling is not a viable option, so we should filter! For the sake of this workflow, we will filter to determine where the NAs are. </span>
 <span id="cb24-168"><a href="#cb24-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-169"><a href="#cb24-169" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-170"><a href="#cb24-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-169"><a href="#cb24-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-170"><a href="#cb24-170" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb24-171"><a href="#cb24-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-172"><a href="#cb24-172" aria-hidden="true" tabindex="-1"></a><span class="fu">### NAs in band {.unnumbered}</span></span>
+<span id="cb24-172"><a href="#cb24-172" aria-hidden="true" tabindex="-1"></a>I am retaining the date-altering code to show how our workflow will evolve with our cleaning. </span>
 <span id="cb24-173"><a href="#cb24-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-174"><a href="#cb24-174" aria-hidden="true" tabindex="-1"></a>The first thing we should do is determine how many NAs are present in this column. Since our data frame is short, we can print the whole thing and scroll. If our data frame was long, doom scrolling is not a viable option, so we should filter! For the sake of this workflow, we will filter to determine where the NAs are. </span>
+<span id="cb24-174"><a href="#cb24-174" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-175"><a href="#cb24-175" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-176"><a href="#cb24-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-177"><a href="#cb24-177" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb24-178"><a href="#cb24-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-179"><a href="#cb24-179" aria-hidden="true" tabindex="-1"></a>I am retaining the date-altering code to show how our workflow should evolve with our cleaning. </span>
-<span id="cb24-180"><a href="#cb24-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-181"><a href="#cb24-181" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-182"><a href="#cb24-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-183"><a href="#cb24-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-186"><a href="#cb24-186" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-187"><a href="#cb24-187" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-188"><a href="#cb24-188" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-189"><a href="#cb24-189" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-190"><a href="#cb24-190" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-191"><a href="#cb24-191" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-192"><a href="#cb24-192" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-193"><a href="#cb24-193" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
-<span id="cb24-194"><a href="#cb24-194" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
-<span id="cb24-195"><a href="#cb24-195" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
-<span id="cb24-196"><a href="#cb24-196" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-197"><a href="#cb24-197" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-198"><a href="#cb24-198" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">is.na</span>(band)) <span class="co"># new code looking for NAs</span></span>
+<span id="cb24-179"><a href="#cb24-179" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-180"><a href="#cb24-180" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb24-181"><a href="#cb24-181" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-182"><a href="#cb24-182" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-183"><a href="#cb24-183" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-184"><a href="#cb24-184" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-185"><a href="#cb24-185" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-186"><a href="#cb24-186" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
+<span id="cb24-187"><a href="#cb24-187" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
+<span id="cb24-188"><a href="#cb24-188" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
+<span id="cb24-189"><a href="#cb24-189" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-190"><a href="#cb24-190" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-191"><a href="#cb24-191" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">is.na</span>(band)) <span class="co"># new code looking for NAs</span></span>
+<span id="cb24-192"><a href="#cb24-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-193"><a href="#cb24-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-194"><a href="#cb24-194" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-195"><a href="#cb24-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-196"><a href="#cb24-196" aria-hidden="true" tabindex="-1"></a>I now see where the NAs are present. However, how am I supposed to know what information was supposed to be in the band column for these rows of NAs? </span>
+<span id="cb24-197"><a href="#cb24-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-198"><a href="#cb24-198" aria-hidden="true" tabindex="-1"></a>We could do several things. First, determine if there are any descriptive variables that can help us to determine the missing value. In this case, each of my rows contains a unqiue quadrat ID, which can be linked back to a respective band in my experimental design or data sheets (hopefully). Additionally, I know that I collected three samples from each band, so there should be three instances of the same band in order from 1-10. </span>
 <span id="cb24-199"><a href="#cb24-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-200"><a href="#cb24-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-201"><a href="#cb24-201" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-202"><a href="#cb24-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-203"><a href="#cb24-203" aria-hidden="true" tabindex="-1"></a>I now see where the NAs in this block are present. However, how am I supposed to know what information was supposed to be in the band column for these rows of NAs? </span>
-<span id="cb24-204"><a href="#cb24-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-205"><a href="#cb24-205" aria-hidden="true" tabindex="-1"></a>We could do several things. First, determine if there are any descriptive variables that can help us to determine the missing value. In this case, each of my rows contains a unqiue quadrat ID, which can be linked back to a respective band in my experimental design or data sheets (hopefully). Additionally, I know that I collected three samples from each band, so there should be three instances of the same band in order from 1-10. </span>
-<span id="cb24-206"><a href="#cb24-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-207"><a href="#cb24-207" aria-hidden="true" tabindex="-1"></a>In the event I have successfully determined which quadrats are in a specific band, I can write a case_when statement to assign the appropriate band, like so. </span>
-<span id="cb24-208"><a href="#cb24-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-209"><a href="#cb24-209" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb24-210"><a href="#cb24-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-211"><a href="#cb24-211" aria-hidden="true" tabindex="-1"></a>I am moving quadrat ID next to band before I correct the band NAs so I can clearly see which quadrat(s) have the NA values. Also, since I am only looking to see where the NAs are, I will first write a small chunk of code and then add the repair to my main chunk. </span>
-<span id="cb24-212"><a href="#cb24-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-213"><a href="#cb24-213" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-214"><a href="#cb24-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-215"><a href="#cb24-215" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb24-216"><a href="#cb24-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-217"><a href="#cb24-217" aria-hidden="true" tabindex="-1"></a>Note that I added a **.default** statement to the case_when. This automatically populates the band column back to original if there were no changes made to a respetive row. If we exclude this statement, all values except the ones we changed will be turned to NAs. </span>
-<span id="cb24-218"><a href="#cb24-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-219"><a href="#cb24-219" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-220"><a href="#cb24-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-221"><a href="#cb24-221" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Remedy when we know which band a quadrat belongs {.unnumbered}</span></span>
-<span id="cb24-222"><a href="#cb24-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-225"><a href="#cb24-225" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-226"><a href="#cb24-226" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-227"><a href="#cb24-227" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-228"><a href="#cb24-228" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-229"><a href="#cb24-229" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">is.na</span>(band))</span>
-<span id="cb24-230"><a href="#cb24-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-231"><a href="#cb24-231" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-232"><a href="#cb24-232" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-233"><a href="#cb24-233" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-234"><a href="#cb24-234" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-235"><a href="#cb24-235" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-236"><a href="#cb24-236" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
-<span id="cb24-237"><a href="#cb24-237" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
-<span id="cb24-238"><a href="#cb24-238" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
-<span id="cb24-239"><a href="#cb24-239" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-240"><a href="#cb24-240" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-241"><a href="#cb24-241" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> <span class="co"># new</span></span>
-<span id="cb24-242"><a href="#cb24-242" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, <span class="co"># new </span></span>
-<span id="cb24-243"><a href="#cb24-243" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, <span class="co"># new</span></span>
-<span id="cb24-244"><a href="#cb24-244" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band))</span>
-<span id="cb24-245"><a href="#cb24-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-246"><a href="#cb24-246" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-200"><a href="#cb24-200" aria-hidden="true" tabindex="-1"></a>In the event I have successfully determined which quadrats are in a specific band, I can write a case_when() statement to assign the appropriate band, like so. </span>
+<span id="cb24-201"><a href="#cb24-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-202"><a href="#cb24-202" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb24-203"><a href="#cb24-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-204"><a href="#cb24-204" aria-hidden="true" tabindex="-1"></a>I am moving quadrat ID next to band before I correct the band NAs so I can clearly see which quadrat(s) have the NA values. Also, since I am only looking to see where the NAs are, I will first write a small chunk of code and then add the repair to my main chunk. </span>
+<span id="cb24-205"><a href="#cb24-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-206"><a href="#cb24-206" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb24-207"><a href="#cb24-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-208"><a href="#cb24-208" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb24-209"><a href="#cb24-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-210"><a href="#cb24-210" aria-hidden="true" tabindex="-1"></a>I added a **.default** statement to the case_when(). This automatically populates the band column back to original if there were no changes made to a respetive row. If we exclude this statement, all values except the ones we changed will be turned to NAs. </span>
+<span id="cb24-211"><a href="#cb24-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-212"><a href="#cb24-212" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb24-213"><a href="#cb24-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-214"><a href="#cb24-214" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Remedy when we know which band a quadrat belongs {.unnumbered}</span></span>
+<span id="cb24-215"><a href="#cb24-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-218"><a href="#cb24-218" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-219"><a href="#cb24-219" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb24-220"><a href="#cb24-220" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-221"><a href="#cb24-221" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-222"><a href="#cb24-222" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">is.na</span>(band))</span>
+<span id="cb24-223"><a href="#cb24-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-224"><a href="#cb24-224" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-225"><a href="#cb24-225" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-226"><a href="#cb24-226" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-227"><a href="#cb24-227" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-228"><a href="#cb24-228" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-229"><a href="#cb24-229" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
+<span id="cb24-230"><a href="#cb24-230" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
+<span id="cb24-231"><a href="#cb24-231" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
+<span id="cb24-232"><a href="#cb24-232" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-233"><a href="#cb24-233" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-234"><a href="#cb24-234" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> <span class="co"># new</span></span>
+<span id="cb24-235"><a href="#cb24-235" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, <span class="co"># new </span></span>
+<span id="cb24-236"><a href="#cb24-236" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, <span class="co"># new</span></span>
+<span id="cb24-237"><a href="#cb24-237" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band))</span>
+<span id="cb24-238"><a href="#cb24-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-239"><a href="#cb24-239" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-240"><a href="#cb24-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-241"><a href="#cb24-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-242"><a href="#cb24-242" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Remedy when we **DO NOT** know which band a quadrat belongs {.unnumbered}</span></span>
+<span id="cb24-243"><a href="#cb24-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-244"><a href="#cb24-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-245"><a href="#cb24-245" aria-hidden="true" tabindex="-1"></a>Let's say our data frame is thousands of rows long, we did not record where each quadrat is in which band, but we still know there are three instances of each band. We can look up each NA instance in band and pad it above and below with how many rows of data we want to see. In this example, I want to see three rows above and three below each NA, since I know each band is reprsented three times. </span>
+<span id="cb24-246"><a href="#cb24-246" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-247"><a href="#cb24-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-248"><a href="#cb24-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-249"><a href="#cb24-249" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Remedy when we **DO NOT** know which band a quadrat belongs {.unnumbered}</span></span>
-<span id="cb24-250"><a href="#cb24-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-248"><a href="#cb24-248" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb24-249"><a href="#cb24-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-250"><a href="#cb24-250" aria-hidden="true" tabindex="-1"></a>To accomplish this, I will use a new package, **slider**, and nest the slide_any() function within filter(). </span>
 <span id="cb24-251"><a href="#cb24-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-252"><a href="#cb24-252" aria-hidden="true" tabindex="-1"></a>Let's say our data frame is thousands of rows long, we did not record where each quadrat is in which band, but we still know there are three instances of each band. We can look up each NA instance in band and pad it above and below with how many rows of data we want to see. In this example, I want to see three rows above and three below each NA, since I know each band is reprsented three times. </span>
+<span id="cb24-252"><a href="#cb24-252" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-253"><a href="#cb24-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-254"><a href="#cb24-254" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-255"><a href="#cb24-255" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb24-256"><a href="#cb24-256" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-257"><a href="#cb24-257" aria-hidden="true" tabindex="-1"></a>To accomplish this, I will use a new package, slider, and nest the slide_any function within filter. </span>
-<span id="cb24-258"><a href="#cb24-258" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-259"><a href="#cb24-259" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb24-256"><a href="#cb24-256" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-257"><a href="#cb24-257" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb24-258"><a href="#cb24-258" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"slider"</span>)</span>
+<span id="cb24-259"><a href="#cb24-259" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-260"><a href="#cb24-260" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-263"><a href="#cb24-263" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-264"><a href="#cb24-264" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb24-265"><a href="#cb24-265" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"slider"</span>)</span>
+<span id="cb24-264"><a href="#cb24-264" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: false</span></span>
+<span id="cb24-265"><a href="#cb24-265" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(slider)</span>
 <span id="cb24-266"><a href="#cb24-266" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-267"><a href="#cb24-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-270"><a href="#cb24-270" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-271"><a href="#cb24-271" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: false</span></span>
-<span id="cb24-272"><a href="#cb24-272" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(slider)</span>
-<span id="cb24-273"><a href="#cb24-273" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-268"><a href="#cb24-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-271"><a href="#cb24-271" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-272"><a href="#cb24-272" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb24-273"><a href="#cb24-273" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="co"># the number of rows I want to use</span></span>
 <span id="cb24-274"><a href="#cb24-274" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-275"><a href="#cb24-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-278"><a href="#cb24-278" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-279"><a href="#cb24-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-280"><a href="#cb24-280" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">3</span></span>
-<span id="cb24-281"><a href="#cb24-281" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-282"><a href="#cb24-282" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-283"><a href="#cb24-283" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-284"><a href="#cb24-284" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(</span>
-<span id="cb24-285"><a href="#cb24-285" aria-hidden="true" tabindex="-1"></a>        <span class="fu">slide_any</span>(<span class="fu">is.na</span>(band), <span class="at">before =</span> x, <span class="at">after =</span> x)</span>
-<span id="cb24-286"><a href="#cb24-286" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb24-287"><a href="#cb24-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-288"><a href="#cb24-288" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-275"><a href="#cb24-275" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-276"><a href="#cb24-276" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-277"><a href="#cb24-277" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(</span>
+<span id="cb24-278"><a href="#cb24-278" aria-hidden="true" tabindex="-1"></a>        <span class="fu">slide_any</span>(<span class="fu">is.na</span>(band), <span class="at">before =</span> x, <span class="at">after =</span> x)</span>
+<span id="cb24-279"><a href="#cb24-279" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb24-280"><a href="#cb24-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-281"><a href="#cb24-281" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-282"><a href="#cb24-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-283"><a href="#cb24-283" aria-hidden="true" tabindex="-1"></a>The NAs appear to be missing values of *band 3 for quadrat 667 and band 10, quadrat 637*. Following this chunk, I can then append the NAs the same way as above using quadrat ID for the case_when statement. </span>
+<span id="cb24-284"><a href="#cb24-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-285"><a href="#cb24-285" aria-hidden="true" tabindex="-1"></a><span class="fu">### Field site {.unnumbered}</span></span>
+<span id="cb24-286"><a href="#cb24-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-287"><a href="#cb24-287" aria-hidden="true" tabindex="-1"></a>Now that the dates and bands have been cleaned and quadrat ids have been brought to the front, we can now address the errors in our site column. In this experiment, we only visted one site, which has a unqiue identifier of 3. We can remedy this easily by changing all incorrect values at once. However, if we have multiple sites, we may have to change these values using another case_when statement. In the following code, I will show both examples. </span>
+<span id="cb24-288"><a href="#cb24-288" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-289"><a href="#cb24-289" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-290"><a href="#cb24-290" aria-hidden="true" tabindex="-1"></a>The NAs appear to be a missing *band 3 for quadrat 667 and band 10, qudrat 637*. Following this chunk, I can then append the NAs the same way as above using the quadrat ID for the case_when statement. </span>
+<span id="cb24-290"><a href="#cb24-290" aria-hidden="true" tabindex="-1"></a><span class="fu">#### **Easy fix:** change every value to **3** {.unnumbered}</span></span>
 <span id="cb24-291"><a href="#cb24-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-292"><a href="#cb24-292" aria-hidden="true" tabindex="-1"></a><span class="fu">### Field site {.unnumbered}</span></span>
-<span id="cb24-293"><a href="#cb24-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-294"><a href="#cb24-294" aria-hidden="true" tabindex="-1"></a>Now that the dates and bands have been cleaned and quadrat ids have been brought to the front of the data, we can now address the errors in our site column. In this experiment, we only visted one site, which has a unqiue identifier of 3. We can remedy this easily by changing all incorrect values at once. However, if we have multiple sites, we may have to change these values using another case_when statement. In the following code, I will show both examples. </span>
-<span id="cb24-295"><a href="#cb24-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-294"><a href="#cb24-294" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-295"><a href="#cb24-295" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
 <span id="cb24-296"><a href="#cb24-296" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-297"><a href="#cb24-297" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Easy fix: change every value to **3** {.unnumbered}</span></span>
-<span id="cb24-298"><a href="#cb24-298" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-301"><a href="#cb24-301" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-302"><a href="#cb24-302" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-303"><a href="#cb24-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-304"><a href="#cb24-304" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-305"><a href="#cb24-305" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-306"><a href="#cb24-306" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-307"><a href="#cb24-307" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-308"><a href="#cb24-308" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-309"><a href="#cb24-309" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
-<span id="cb24-310"><a href="#cb24-310" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
-<span id="cb24-311"><a href="#cb24-311" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
-<span id="cb24-312"><a href="#cb24-312" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-313"><a href="#cb24-313" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-314"><a href="#cb24-314" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-315"><a href="#cb24-315" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, </span>
-<span id="cb24-316"><a href="#cb24-316" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, </span>
-<span id="cb24-317"><a href="#cb24-317" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-318"><a href="#cb24-318" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="dv">3</span>) <span class="co"># new</span></span>
+<span id="cb24-297"><a href="#cb24-297" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-298"><a href="#cb24-298" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-299"><a href="#cb24-299" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-300"><a href="#cb24-300" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-301"><a href="#cb24-301" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-302"><a href="#cb24-302" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
+<span id="cb24-303"><a href="#cb24-303" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
+<span id="cb24-304"><a href="#cb24-304" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
+<span id="cb24-305"><a href="#cb24-305" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-306"><a href="#cb24-306" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-307"><a href="#cb24-307" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-308"><a href="#cb24-308" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, </span>
+<span id="cb24-309"><a href="#cb24-309" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, </span>
+<span id="cb24-310"><a href="#cb24-310" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-311"><a href="#cb24-311" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="dv">3</span>) <span class="co"># new</span></span>
+<span id="cb24-312"><a href="#cb24-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-313"><a href="#cb24-313" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-314"><a href="#cb24-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-315"><a href="#cb24-315" aria-hidden="true" tabindex="-1"></a><span class="fu">#### **Conditional fix:** change site by quadrat IDs {.unnumbered}</span></span>
+<span id="cb24-316"><a href="#cb24-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-317"><a href="#cb24-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-318"><a href="#cb24-318" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb24-319"><a href="#cb24-319" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-320"><a href="#cb24-320" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-320"><a href="#cb24-320" aria-hidden="true" tabindex="-1"></a>In this case_when, I will add a new operator, the "OR". This operator is a vertical line: **|**. Additionally, when using an OR (|) or AND (&amp;) operator in a case_when statement, we must rewrite the whole condition each time (e.g., IDENTIFIER = X | IDENTIFIER = Y).</span>
 <span id="cb24-321"><a href="#cb24-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-322"><a href="#cb24-322" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Conditional fix: change site by quadrat IDs {.unnumbered}</span></span>
+<span id="cb24-322"><a href="#cb24-322" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-323"><a href="#cb24-323" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-324"><a href="#cb24-324" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-325"><a href="#cb24-325" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb24-326"><a href="#cb24-326" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-327"><a href="#cb24-327" aria-hidden="true" tabindex="-1"></a>In this case_when, I will adding a new operator, the "OR". This operator is a vertical line **|**. Additionally, when using an OR (|) or AND (&amp;) operator in a case_when statement, we must rewrite the whole condition each time (e.g., IDENTIFIER = X | IDENTIFIER = Y).</span>
-<span id="cb24-328"><a href="#cb24-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-329"><a href="#cb24-329" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-330"><a href="#cb24-330" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-331"><a href="#cb24-331" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-334"><a href="#cb24-334" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-335"><a href="#cb24-335" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-336"><a href="#cb24-336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-337"><a href="#cb24-337" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span></span>
-<span id="cb24-338"><a href="#cb24-338" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-339"><a href="#cb24-339" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(site <span class="sc">!=</span> <span class="dv">3</span>)</span>
+<span id="cb24-327"><a href="#cb24-327" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-328"><a href="#cb24-328" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb24-329"><a href="#cb24-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-330"><a href="#cb24-330" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span></span>
+<span id="cb24-331"><a href="#cb24-331" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-332"><a href="#cb24-332" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(site <span class="sc">!=</span> <span class="dv">3</span>)</span>
+<span id="cb24-333"><a href="#cb24-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-334"><a href="#cb24-334" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span></span>
+<span id="cb24-335"><a href="#cb24-335" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-336"><a href="#cb24-336" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">457</span> <span class="sc">|</span> Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">|</span> Quadrat_ID <span class="sc">==</span> <span class="dv">285</span> <span class="sc">|</span> Quadrat_ID <span class="sc">==</span> <span class="dv">611</span> <span class="sc">~</span> <span class="dv">3</span>,</span>
+<span id="cb24-337"><a href="#cb24-337" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> site))</span>
+<span id="cb24-338"><a href="#cb24-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-339"><a href="#cb24-339" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-340"><a href="#cb24-340" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-341"><a href="#cb24-341" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span></span>
-<span id="cb24-342"><a href="#cb24-342" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-343"><a href="#cb24-343" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">457</span> <span class="sc">|</span> Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">|</span> Quadrat_ID <span class="sc">==</span> <span class="dv">285</span> <span class="sc">|</span> Quadrat_ID <span class="sc">==</span> <span class="dv">611</span> <span class="sc">~</span> <span class="dv">3</span>,</span>
-<span id="cb24-344"><a href="#cb24-344" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> site))</span>
+<span id="cb24-341"><a href="#cb24-341" aria-hidden="true" tabindex="-1"></a><span class="fu">### Elevation {.unnumbered}</span></span>
+<span id="cb24-342"><a href="#cb24-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-343"><a href="#cb24-343" aria-hidden="true" tabindex="-1"></a>Now it is time to add elevation to our respective bands! Additionally, I am going to convert band to a factor, which will be necessary for when I plot these data. </span>
+<span id="cb24-344"><a href="#cb24-344" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-345"><a href="#cb24-345" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-346"><a href="#cb24-346" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-346"><a href="#cb24-346" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
 <span id="cb24-347"><a href="#cb24-347" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-348"><a href="#cb24-348" aria-hidden="true" tabindex="-1"></a><span class="fu">### Elevation {.unnumbered}</span></span>
+<span id="cb24-348"><a href="#cb24-348" aria-hidden="true" tabindex="-1"></a>Since I continue relocate my new columns to the front, but want to retain a logical order, I can add a .after command to the relocate() function so I do not have to retype the order every time. </span>
 <span id="cb24-349"><a href="#cb24-349" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-350"><a href="#cb24-350" aria-hidden="true" tabindex="-1"></a>Now it is time to add elevation to our respective bands! Additionally, I am going to convert band to a factor, which will be necessary for when I plot these data. </span>
+<span id="cb24-350"><a href="#cb24-350" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-351"><a href="#cb24-351" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-352"><a href="#cb24-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-353"><a href="#cb24-353" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb24-354"><a href="#cb24-354" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-355"><a href="#cb24-355" aria-hidden="true" tabindex="-1"></a>Since I continue relocate my new columns to the front, but want to retain a logical order, I can add a .after command to the relocate function so I do not have to retype the order every time. </span>
-<span id="cb24-356"><a href="#cb24-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-357"><a href="#cb24-357" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-358"><a href="#cb24-358" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-359"><a href="#cb24-359" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-362"><a href="#cb24-362" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-363"><a href="#cb24-363" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-364"><a href="#cb24-364" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-365"><a href="#cb24-365" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-366"><a href="#cb24-366" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-367"><a href="#cb24-367" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-368"><a href="#cb24-368" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-369"><a href="#cb24-369" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
-<span id="cb24-370"><a href="#cb24-370" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
-<span id="cb24-371"><a href="#cb24-371" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
-<span id="cb24-372"><a href="#cb24-372" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-373"><a href="#cb24-373" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-374"><a href="#cb24-374" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-375"><a href="#cb24-375" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, </span>
-<span id="cb24-376"><a href="#cb24-376" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, </span>
-<span id="cb24-377"><a href="#cb24-377" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-378"><a href="#cb24-378" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-379"><a href="#cb24-379" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">case_when</span>(band <span class="sc">==</span> <span class="st">'1'</span> <span class="sc">~</span> <span class="st">'5400'</span>, <span class="co"># new</span></span>
-<span id="cb24-380"><a href="#cb24-380" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'2'</span> <span class="sc">~</span><span class="st">'6150'</span>, <span class="co"># new</span></span>
-<span id="cb24-381"><a href="#cb24-381" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'3'</span> <span class="sc">~</span> <span class="st">'6320'</span>, <span class="co"># new</span></span>
-<span id="cb24-382"><a href="#cb24-382" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'4'</span> <span class="sc">~</span> <span class="st">'6760'</span>,  <span class="co"># new</span></span>
-<span id="cb24-383"><a href="#cb24-383" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'5'</span> <span class="sc">~</span> <span class="st">'7200'</span>, <span class="co"># new</span></span>
-<span id="cb24-384"><a href="#cb24-384" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'6'</span> <span class="sc">~</span> <span class="st">'7900'</span>,  <span class="co"># new</span></span>
-<span id="cb24-385"><a href="#cb24-385" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'7'</span> <span class="sc">~</span> <span class="st">'8200'</span>, <span class="co"># new</span></span>
-<span id="cb24-386"><a href="#cb24-386" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'8'</span> <span class="sc">~</span> <span class="st">'8370'</span>, <span class="co"># new</span></span>
-<span id="cb24-387"><a href="#cb24-387" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'9'</span> <span class="sc">~</span> <span class="st">'8800'</span>, <span class="co"># new</span></span>
-<span id="cb24-388"><a href="#cb24-388" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'10'</span> <span class="sc">~</span> <span class="st">'9150'</span>)) <span class="sc">%&gt;%</span> <span class="co"># new </span></span>
-<span id="cb24-389"><a href="#cb24-389" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">as.numeric</span>(el_f)) <span class="sc">%&gt;%</span>  <span class="co"># new</span></span>
-<span id="cb24-390"><a href="#cb24-390" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_m =</span> el_f<span class="sc">*</span><span class="fl">0.3</span>) <span class="sc">%&gt;%</span>  <span class="co"># new: convert feet to meters</span></span>
-<span id="cb24-391"><a href="#cb24-391" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">as.factor</span>(band)) <span class="sc">%&gt;%</span> <span class="co"># new: band to factor</span></span>
-<span id="cb24-392"><a href="#cb24-392" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(el_m, el_f, <span class="at">.after =</span> band)  <span class="co"># new</span></span>
-<span id="cb24-393"><a href="#cb24-393" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-394"><a href="#cb24-394" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-395"><a href="#cb24-395" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-396"><a href="#cb24-396" aria-hidden="true" tabindex="-1"></a><span class="fu">### CLEANED {.unnumbered}</span></span>
+<span id="cb24-355"><a href="#cb24-355" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-356"><a href="#cb24-356" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb24-357"><a href="#cb24-357" aria-hidden="true" tabindex="-1"></a>raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-358"><a href="#cb24-358" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-359"><a href="#cb24-359" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-360"><a href="#cb24-360" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-361"><a href="#cb24-361" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-362"><a href="#cb24-362" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
+<span id="cb24-363"><a href="#cb24-363" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
+<span id="cb24-364"><a href="#cb24-364" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
+<span id="cb24-365"><a href="#cb24-365" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-366"><a href="#cb24-366" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-367"><a href="#cb24-367" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-368"><a href="#cb24-368" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, </span>
+<span id="cb24-369"><a href="#cb24-369" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, </span>
+<span id="cb24-370"><a href="#cb24-370" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-371"><a href="#cb24-371" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-372"><a href="#cb24-372" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">case_when</span>(band <span class="sc">==</span> <span class="st">'1'</span> <span class="sc">~</span> <span class="st">'5400'</span>, <span class="co"># new</span></span>
+<span id="cb24-373"><a href="#cb24-373" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'2'</span> <span class="sc">~</span><span class="st">'6150'</span>, <span class="co"># new</span></span>
+<span id="cb24-374"><a href="#cb24-374" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'3'</span> <span class="sc">~</span> <span class="st">'6320'</span>, <span class="co"># new</span></span>
+<span id="cb24-375"><a href="#cb24-375" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'4'</span> <span class="sc">~</span> <span class="st">'6760'</span>,  <span class="co"># new</span></span>
+<span id="cb24-376"><a href="#cb24-376" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'5'</span> <span class="sc">~</span> <span class="st">'7200'</span>, <span class="co"># new</span></span>
+<span id="cb24-377"><a href="#cb24-377" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'6'</span> <span class="sc">~</span> <span class="st">'7900'</span>,  <span class="co"># new</span></span>
+<span id="cb24-378"><a href="#cb24-378" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'7'</span> <span class="sc">~</span> <span class="st">'8200'</span>, <span class="co"># new</span></span>
+<span id="cb24-379"><a href="#cb24-379" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'8'</span> <span class="sc">~</span> <span class="st">'8370'</span>, <span class="co"># new</span></span>
+<span id="cb24-380"><a href="#cb24-380" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'9'</span> <span class="sc">~</span> <span class="st">'8800'</span>, <span class="co"># new</span></span>
+<span id="cb24-381"><a href="#cb24-381" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'10'</span> <span class="sc">~</span> <span class="st">'9150'</span>)) <span class="sc">%&gt;%</span> <span class="co"># new </span></span>
+<span id="cb24-382"><a href="#cb24-382" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">as.numeric</span>(el_f)) <span class="sc">%&gt;%</span>  <span class="co"># new</span></span>
+<span id="cb24-383"><a href="#cb24-383" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_m =</span> el_f<span class="sc">*</span><span class="fl">0.3</span>) <span class="sc">%&gt;%</span>  <span class="co"># new: convert feet to meters</span></span>
+<span id="cb24-384"><a href="#cb24-384" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">as.factor</span>(band)) <span class="sc">%&gt;%</span> <span class="co"># new: band to factor</span></span>
+<span id="cb24-385"><a href="#cb24-385" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(el_m, el_f, <span class="at">.after =</span> band)  <span class="co"># new</span></span>
+<span id="cb24-386"><a href="#cb24-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-387"><a href="#cb24-387" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-388"><a href="#cb24-388" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-389"><a href="#cb24-389" aria-hidden="true" tabindex="-1"></a><span class="fu">### CLEANED {.unnumbered}</span></span>
+<span id="cb24-390"><a href="#cb24-390" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-391"><a href="#cb24-391" aria-hidden="true" tabindex="-1"></a>From a purely metadata/ hierarchy point of view, this data set is now cleaned!  </span>
+<span id="cb24-392"><a href="#cb24-392" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-395"><a href="#cb24-395" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-396"><a href="#cb24-396" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
 <span id="cb24-397"><a href="#cb24-397" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-398"><a href="#cb24-398" aria-hidden="true" tabindex="-1"></a>From a purely metadata/ hierarchy point of view, this data set is now cleaned!  </span>
-<span id="cb24-399"><a href="#cb24-399" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-402"><a href="#cb24-402" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-403"><a href="#cb24-403" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb24-404"><a href="#cb24-404" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-405"><a href="#cb24-405" aria-hidden="true" tabindex="-1"></a>cleaned_seed <span class="ot">&lt;-</span> raw_df <span class="sc">%&gt;%</span> </span>
-<span id="cb24-406"><a href="#cb24-406" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
-<span id="cb24-407"><a href="#cb24-407" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-408"><a href="#cb24-408" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-409"><a href="#cb24-409" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-410"><a href="#cb24-410" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
-<span id="cb24-411"><a href="#cb24-411" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
-<span id="cb24-412"><a href="#cb24-412" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
-<span id="cb24-413"><a href="#cb24-413" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-414"><a href="#cb24-414" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-415"><a href="#cb24-415" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-416"><a href="#cb24-416" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, </span>
-<span id="cb24-417"><a href="#cb24-417" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, </span>
-<span id="cb24-418"><a href="#cb24-418" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-419"><a href="#cb24-419" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-420"><a href="#cb24-420" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">case_when</span>(band <span class="sc">==</span> <span class="st">'1'</span> <span class="sc">~</span> <span class="st">'5400'</span>, </span>
-<span id="cb24-421"><a href="#cb24-421" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'2'</span> <span class="sc">~</span><span class="st">'6150'</span>, </span>
-<span id="cb24-422"><a href="#cb24-422" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'3'</span> <span class="sc">~</span> <span class="st">'6320'</span>, </span>
-<span id="cb24-423"><a href="#cb24-423" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'4'</span> <span class="sc">~</span> <span class="st">'6760'</span>,  </span>
-<span id="cb24-424"><a href="#cb24-424" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'5'</span> <span class="sc">~</span> <span class="st">'7200'</span>, </span>
-<span id="cb24-425"><a href="#cb24-425" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'6'</span> <span class="sc">~</span> <span class="st">'7900'</span>,  </span>
-<span id="cb24-426"><a href="#cb24-426" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'7'</span> <span class="sc">~</span> <span class="st">'8200'</span>, </span>
-<span id="cb24-427"><a href="#cb24-427" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'8'</span> <span class="sc">~</span> <span class="st">'8370'</span>, </span>
-<span id="cb24-428"><a href="#cb24-428" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'9'</span> <span class="sc">~</span> <span class="st">'8800'</span>, </span>
-<span id="cb24-429"><a href="#cb24-429" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'10'</span> <span class="sc">~</span> <span class="st">'9150'</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-430"><a href="#cb24-430" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">as.numeric</span>(el_f)) <span class="sc">%&gt;%</span>  </span>
-<span id="cb24-431"><a href="#cb24-431" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_m =</span> el_f<span class="sc">*</span><span class="fl">0.3</span>) <span class="sc">%&gt;%</span>  </span>
-<span id="cb24-432"><a href="#cb24-432" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">as.factor</span>(band)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-433"><a href="#cb24-433" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(el_m, el_f, <span class="at">.after =</span> band) </span>
+<span id="cb24-398"><a href="#cb24-398" aria-hidden="true" tabindex="-1"></a>cleaned_seed <span class="ot">&lt;-</span> raw_df <span class="sc">%&gt;%</span> </span>
+<span id="cb24-399"><a href="#cb24-399" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">str_replace_all</span>(date_in, <span class="st">"/26"</span>, <span class="st">"/2026"</span>),</span>
+<span id="cb24-400"><a href="#cb24-400" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">str_replace_all</span>(date_out, <span class="st">"/26"</span>, <span class="st">"/2026"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-401"><a href="#cb24-401" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_er_date =</span> <span class="fu">excel_numeric_to_date</span>(<span class="fu">as.numeric</span>(date_in))) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-402"><a href="#cb24-402" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">new_date =</span> <span class="fu">as.Date</span>(<span class="dv">46232</span>, <span class="at">origin =</span> <span class="st">"1899-12-30"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-403"><a href="#cb24-403" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date_in =</span> <span class="fu">case_when</span>(date_in <span class="sc">==</span> <span class="st">"46232"</span> <span class="sc">~</span> <span class="st">"7/29/2026"</span>,</span>
+<span id="cb24-404"><a href="#cb24-404" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> date_in),</span>
+<span id="cb24-405"><a href="#cb24-405" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_in =</span> <span class="fu">as.Date</span>(date_in, <span class="st">"%m/%d/%Y"</span>),</span>
+<span id="cb24-406"><a href="#cb24-406" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_out =</span> <span class="fu">as.Date</span>(date_out, <span class="st">"%m/%d/%Y"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-407"><a href="#cb24-407" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">13</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-408"><a href="#cb24-408" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(date_out, date_in, Q, Quadrat_ID, band) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-409"><a href="#cb24-409" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">667</span> <span class="sc">~</span> <span class="dv">3</span>, </span>
+<span id="cb24-410"><a href="#cb24-410" aria-hidden="true" tabindex="-1"></a>    Quadrat_ID <span class="sc">==</span> <span class="dv">637</span> <span class="sc">~</span> <span class="dv">10</span>, </span>
+<span id="cb24-411"><a href="#cb24-411" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> band)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-412"><a href="#cb24-412" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">site =</span> <span class="dv">3</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-413"><a href="#cb24-413" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">case_when</span>(band <span class="sc">==</span> <span class="st">'1'</span> <span class="sc">~</span> <span class="st">'5400'</span>, </span>
+<span id="cb24-414"><a href="#cb24-414" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'2'</span> <span class="sc">~</span><span class="st">'6150'</span>, </span>
+<span id="cb24-415"><a href="#cb24-415" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'3'</span> <span class="sc">~</span> <span class="st">'6320'</span>, </span>
+<span id="cb24-416"><a href="#cb24-416" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'4'</span> <span class="sc">~</span> <span class="st">'6760'</span>,  </span>
+<span id="cb24-417"><a href="#cb24-417" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'5'</span> <span class="sc">~</span> <span class="st">'7200'</span>, </span>
+<span id="cb24-418"><a href="#cb24-418" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'6'</span> <span class="sc">~</span> <span class="st">'7900'</span>,  </span>
+<span id="cb24-419"><a href="#cb24-419" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'7'</span> <span class="sc">~</span> <span class="st">'8200'</span>, </span>
+<span id="cb24-420"><a href="#cb24-420" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'8'</span> <span class="sc">~</span> <span class="st">'8370'</span>, </span>
+<span id="cb24-421"><a href="#cb24-421" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'9'</span> <span class="sc">~</span> <span class="st">'8800'</span>, </span>
+<span id="cb24-422"><a href="#cb24-422" aria-hidden="true" tabindex="-1"></a>                        band <span class="sc">==</span> <span class="st">'10'</span> <span class="sc">~</span> <span class="st">'9150'</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-423"><a href="#cb24-423" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_f =</span> <span class="fu">as.numeric</span>(el_f)) <span class="sc">%&gt;%</span>  </span>
+<span id="cb24-424"><a href="#cb24-424" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">el_m =</span> el_f<span class="sc">*</span><span class="fl">0.3</span>) <span class="sc">%&gt;%</span>  </span>
+<span id="cb24-425"><a href="#cb24-425" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">band =</span> <span class="fu">as.factor</span>(band)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-426"><a href="#cb24-426" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(el_m, el_f, <span class="at">.after =</span> band) </span>
+<span id="cb24-427"><a href="#cb24-427" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-428"><a href="#cb24-428" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-429"><a href="#cb24-429" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-430"><a href="#cb24-430" aria-hidden="true" tabindex="-1"></a><span class="fu">### Predation {.unnumbered}</span></span>
+<span id="cb24-431"><a href="#cb24-431" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-432"><a href="#cb24-432" aria-hidden="true" tabindex="-1"></a>The last thing we will do is clean our variable names and create a column for predation. </span>
+<span id="cb24-433"><a href="#cb24-433" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-434"><a href="#cb24-434" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-435"><a href="#cb24-435" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-435"><a href="#cb24-435" aria-hidden="true" tabindex="-1"></a>First, we need to check that the data were enetered correctly. Since all values must fall between 0 and 10, we will filter to see if any exceed those boundaries. To do this, I will nest an if_any() function inside filter(), define the columns I want to look at that, and then sent the parameter of, "show me the rows that are not between 0 and 10."</span>
 <span id="cb24-436"><a href="#cb24-436" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-437"><a href="#cb24-437" aria-hidden="true" tabindex="-1"></a><span class="fu">### Predation {.unnumbered}</span></span>
-<span id="cb24-438"><a href="#cb24-438" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-439"><a href="#cb24-439" aria-hidden="true" tabindex="-1"></a>The last thing we will do is clean our variable names and create a column for predation. </span>
-<span id="cb24-440"><a href="#cb24-440" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-441"><a href="#cb24-441" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-442"><a href="#cb24-442" aria-hidden="true" tabindex="-1"></a>First, we need to check that the data were enetered correctly. Since all values must fall between 0 and 10, we will filter to see if any exceed those boundaries. To do this, I will nest an if_any function inside filter, define the columns I want to look at that, and then sent the parameter of, "show me the rows that are not between 0 and 10."</span>
-<span id="cb24-443"><a href="#cb24-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-437"><a href="#cb24-437" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-440"><a href="#cb24-440" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-441"><a href="#cb24-441" aria-hidden="true" tabindex="-1"></a>  cleaned_seed <span class="sc">%&gt;%</span> </span>
+<span id="cb24-442"><a href="#cb24-442" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">if_any</span>(<span class="fu">c</span>(present.dish_count, present.stick_count, chewed_d_ct, chewed_st_ct), <span class="sc">~</span> <span class="sc">!</span><span class="fu">between</span>(.x, <span class="dv">0</span>,<span class="dv">10</span>)))</span>
+<span id="cb24-443"><a href="#cb24-443" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-444"><a href="#cb24-444" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-447"><a href="#cb24-447" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-448"><a href="#cb24-448" aria-hidden="true" tabindex="-1"></a>  cleaned_seed <span class="sc">%&gt;%</span> </span>
-<span id="cb24-449"><a href="#cb24-449" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">if_any</span>(<span class="fu">c</span>(present.dish_count, present.stick_count, chewed_d_ct, chewed_st_ct), <span class="sc">~</span> <span class="sc">!</span><span class="fu">between</span>(.x, <span class="dv">0</span>,<span class="dv">10</span>)))</span>
-<span id="cb24-450"><a href="#cb24-450" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-445"><a href="#cb24-445" aria-hidden="true" tabindex="-1"></a>We see that there was one instance that the data were entered incorrectly by exceeding the margins of what was possible. Fortunately, after consulting the raw data sheet, the 200 should actually be a 2. We will now make that change, create two new naming variables, and calculate new column. </span>
+<span id="cb24-446"><a href="#cb24-446" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-447"><a href="#cb24-447" aria-hidden="true" tabindex="-1"></a>The first thing I want to do is create a new variable for the total seed predation per quadrat. From the data collected, I have seeds that were left behind, seeds that were chewed on but not taken, and seeds that were present but had become detached from the glue. So, I would like to create a column for total predation per quadrat. </span>
+<span id="cb24-448"><a href="#cb24-448" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-449"><a href="#cb24-449" aria-hidden="true" tabindex="-1"></a>To do this, I will subtract the chewed seeds form the seeds left behind (present). Then, I will subtract this new value from 10 since 10 seeds were put out for each treatment. I will then filter for values that exceed 10 or are negative, since either case would be an error. </span>
+<span id="cb24-450"><a href="#cb24-450" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-451"><a href="#cb24-451" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-452"><a href="#cb24-452" aria-hidden="true" tabindex="-1"></a>We see that there was one instance that the data were entered incorrectly by exceeding the margins of what was possible. Fortunately, after consulting the raw data sheet, the 200 should actually be a 2. We will now make that change, create two new naming variables, and calculate new column. </span>
+<span id="cb24-452"><a href="#cb24-452" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb24-453"><a href="#cb24-453" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-454"><a href="#cb24-454" aria-hidden="true" tabindex="-1"></a>The first thing I want to do is create a new variable for the total seed predation per quadrat. From the data collected, I have seeds that were left behind, seeds that were chewed on but not taken, and seeds that were present but had begone detached from the glue. So, I would like to create a column for the total predation per quadrat. </span>
+<span id="cb24-454"><a href="#cb24-454" aria-hidden="true" tabindex="-1"></a>We conducted a glue assay to confirm that missing seeds were likely removed by a seed predator. So, we will consider missing seeds in our summation of predation.</span>
 <span id="cb24-455"><a href="#cb24-455" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-456"><a href="#cb24-456" aria-hidden="true" tabindex="-1"></a>To do this, I will first subtract the chewed seeds form the seeds left behind (present). Then, I will subtract this new value from 10 since 10 seeds were put out for each treatment. I will then filter for values that exceed 10 or are negative, since either case would be an error. </span>
+<span id="cb24-456"><a href="#cb24-456" aria-hidden="true" tabindex="-1"></a>Also, I am going to move these rows to the front as I make changes so I can view them before I save the df. </span>
 <span id="cb24-457"><a href="#cb24-457" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-458"><a href="#cb24-458" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-459"><a href="#cb24-459" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb24-458"><a href="#cb24-458" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb24-459"><a href="#cb24-459" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-460"><a href="#cb24-460" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-461"><a href="#cb24-461" aria-hidden="true" tabindex="-1"></a>We conducted a glue assay to confirm that missing seeds were likely removed by a seed predator. So, we will consider missing seeds in our summation of predation.</span>
-<span id="cb24-462"><a href="#cb24-462" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-463"><a href="#cb24-463" aria-hidden="true" tabindex="-1"></a>Also, I am going to move these rows to the front as I make changes so I can view them before I save the df. </span>
-<span id="cb24-464"><a href="#cb24-464" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-465"><a href="#cb24-465" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-466"><a href="#cb24-466" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-467"><a href="#cb24-467" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-470"><a href="#cb24-470" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-471"><a href="#cb24-471" aria-hidden="true" tabindex="-1"></a>cleaned_seed <span class="sc">%&gt;%</span> </span>
-<span id="cb24-472"><a href="#cb24-472" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">present.dish_count =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">629</span> <span class="sc">~</span> <span class="dv">2</span>, <span class="at">.default =</span> present.dish_count)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-473"><a href="#cb24-473" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">pres_d_ct =</span> present.dish_count,</span>
-<span id="cb24-474"><a href="#cb24-474" aria-hidden="true" tabindex="-1"></a>    <span class="at">pres_st_ct =</span> present.stick_count) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-475"><a href="#cb24-475" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dish_without_pred =</span> pres_d_ct <span class="sc">-</span> chewed_d_ct,</span>
-<span id="cb24-476"><a href="#cb24-476" aria-hidden="true" tabindex="-1"></a>    <span class="at">stick_without_pred =</span> pres_st_ct <span class="sc">-</span> chewed_st_ct) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-477"><a href="#cb24-477" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">predation_dish =</span> <span class="dv">10</span><span class="sc">-</span>dish_without_pred,</span>
-<span id="cb24-478"><a href="#cb24-478" aria-hidden="true" tabindex="-1"></a>    <span class="at">predation_stick =</span> <span class="dv">10</span><span class="sc">-</span>stick_without_pred) <span class="sc">%&gt;%</span></span>
-<span id="cb24-479"><a href="#cb24-479" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(dish_without_pred, predation_dish, stick_without_pred, predation_stick)</span>
-<span id="cb24-480"><a href="#cb24-480" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-481"><a href="#cb24-481" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-482"><a href="#cb24-482" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-483"><a href="#cb24-483" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-484"><a href="#cb24-484" aria-hidden="true" tabindex="-1"></a>We will now save these changes to a new data frame. This data frame is named final_full_seed becuase it contains all of the information we may be interested in. </span>
-<span id="cb24-485"><a href="#cb24-485" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-488"><a href="#cb24-488" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-489"><a href="#cb24-489" aria-hidden="true" tabindex="-1"></a>final_full_seed <span class="ot">&lt;-</span> cleaned_seed <span class="sc">%&gt;%</span> </span>
-<span id="cb24-490"><a href="#cb24-490" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">present.dish_count =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">629</span> <span class="sc">~</span> <span class="dv">2</span>, <span class="at">.default =</span> present.dish_count)) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-491"><a href="#cb24-491" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">pres_d_ct =</span> present.dish_count,</span>
-<span id="cb24-492"><a href="#cb24-492" aria-hidden="true" tabindex="-1"></a>    <span class="at">pres_st_ct =</span> present.stick_count) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-493"><a href="#cb24-493" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dish_without_pred =</span> pres_d_ct <span class="sc">-</span> chewed_d_ct,</span>
-<span id="cb24-494"><a href="#cb24-494" aria-hidden="true" tabindex="-1"></a>    <span class="at">stick_without_pred =</span> pres_st_ct <span class="sc">-</span> chewed_st_ct) <span class="sc">%&gt;%</span> </span>
-<span id="cb24-495"><a href="#cb24-495" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">predation_dish =</span> <span class="dv">10</span><span class="sc">-</span>dish_without_pred,</span>
-<span id="cb24-496"><a href="#cb24-496" aria-hidden="true" tabindex="-1"></a>    <span class="at">predation_stick =</span> <span class="dv">10</span><span class="sc">-</span>stick_without_pred)</span>
+<span id="cb24-463"><a href="#cb24-463" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-464"><a href="#cb24-464" aria-hidden="true" tabindex="-1"></a>cleaned_seed <span class="sc">%&gt;%</span> </span>
+<span id="cb24-465"><a href="#cb24-465" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">present.dish_count =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">629</span> <span class="sc">~</span> <span class="dv">2</span>, <span class="at">.default =</span> present.dish_count)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-466"><a href="#cb24-466" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">pres_d_ct =</span> present.dish_count,</span>
+<span id="cb24-467"><a href="#cb24-467" aria-hidden="true" tabindex="-1"></a>    <span class="at">pres_st_ct =</span> present.stick_count) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-468"><a href="#cb24-468" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dish_without_pred =</span> pres_d_ct <span class="sc">-</span> chewed_d_ct,</span>
+<span id="cb24-469"><a href="#cb24-469" aria-hidden="true" tabindex="-1"></a>    <span class="at">stick_without_pred =</span> pres_st_ct <span class="sc">-</span> chewed_st_ct) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-470"><a href="#cb24-470" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">predation_dish =</span> <span class="dv">10</span><span class="sc">-</span>dish_without_pred,</span>
+<span id="cb24-471"><a href="#cb24-471" aria-hidden="true" tabindex="-1"></a>    <span class="at">predation_stick =</span> <span class="dv">10</span><span class="sc">-</span>stick_without_pred) <span class="sc">%&gt;%</span></span>
+<span id="cb24-472"><a href="#cb24-472" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(dish_without_pred, predation_dish, stick_without_pred, predation_stick)</span>
+<span id="cb24-473"><a href="#cb24-473" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-474"><a href="#cb24-474" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-475"><a href="#cb24-475" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-476"><a href="#cb24-476" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-477"><a href="#cb24-477" aria-hidden="true" tabindex="-1"></a>We will now save these changes to a new data frame. This data frame is named **final_full_seed** becuase it contains all of the information we may be interested in. </span>
+<span id="cb24-478"><a href="#cb24-478" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-481"><a href="#cb24-481" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-482"><a href="#cb24-482" aria-hidden="true" tabindex="-1"></a>final_full_seed <span class="ot">&lt;-</span> cleaned_seed <span class="sc">%&gt;%</span> </span>
+<span id="cb24-483"><a href="#cb24-483" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">present.dish_count =</span> <span class="fu">case_when</span>(Quadrat_ID <span class="sc">==</span> <span class="dv">629</span> <span class="sc">~</span> <span class="dv">2</span>, <span class="at">.default =</span> present.dish_count)) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-484"><a href="#cb24-484" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">pres_d_ct =</span> present.dish_count,</span>
+<span id="cb24-485"><a href="#cb24-485" aria-hidden="true" tabindex="-1"></a>    <span class="at">pres_st_ct =</span> present.stick_count) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-486"><a href="#cb24-486" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dish_without_pred =</span> pres_d_ct <span class="sc">-</span> chewed_d_ct,</span>
+<span id="cb24-487"><a href="#cb24-487" aria-hidden="true" tabindex="-1"></a>    <span class="at">stick_without_pred =</span> pres_st_ct <span class="sc">-</span> chewed_st_ct) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-488"><a href="#cb24-488" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">predation_dish =</span> <span class="dv">10</span><span class="sc">-</span>dish_without_pred,</span>
+<span id="cb24-489"><a href="#cb24-489" aria-hidden="true" tabindex="-1"></a>    <span class="at">predation_stick =</span> <span class="dv">10</span><span class="sc">-</span>stick_without_pred)</span>
+<span id="cb24-490"><a href="#cb24-490" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-491"><a href="#cb24-491" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-492"><a href="#cb24-492" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-493"><a href="#cb24-493" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-494"><a href="#cb24-494" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-495"><a href="#cb24-495" aria-hidden="true" tabindex="-1"></a> In the next section, we will start some grouping by hierarchy and data visulaization. </span>
+<span id="cb24-496"><a href="#cb24-496" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-497"><a href="#cb24-497" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-498"><a href="#cb24-498" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-499"><a href="#cb24-499" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-500"><a href="#cb24-500" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-501"><a href="#cb24-501" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-502"><a href="#cb24-502" aria-hidden="true" tabindex="-1"></a> In the next section, we will start some grouping by hierarchy and data visulaization. </span>
-<span id="cb24-503"><a href="#cb24-503" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-504"><a href="#cb24-504" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-505"><a href="#cb24-505" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-508"><a href="#cb24-508" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-509"><a href="#cb24-509" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb24-510"><a href="#cb24-510" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb24-511"><a href="#cb24-511" aria-hidden="true" tabindex="-1"></a>board <span class="ot">&lt;-</span> <span class="fu">board_folder</span>(<span class="st">"data_cache"</span>)</span>
-<span id="cb24-512"><a href="#cb24-512" aria-hidden="true" tabindex="-1"></a>board <span class="sc">%&gt;%</span> </span>
-<span id="cb24-513"><a href="#cb24-513" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pin_write</span>(final_full_seed, <span class="at">name =</span> <span class="st">"final_full_seed"</span>)</span>
-<span id="cb24-514"><a href="#cb24-514" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-515"><a href="#cb24-515" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-498"><a href="#cb24-498" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-501"><a href="#cb24-501" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-502"><a href="#cb24-502" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb24-503"><a href="#cb24-503" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb24-504"><a href="#cb24-504" aria-hidden="true" tabindex="-1"></a>board <span class="ot">&lt;-</span> <span class="fu">board_folder</span>(<span class="st">"data_cache"</span>)</span>
+<span id="cb24-505"><a href="#cb24-505" aria-hidden="true" tabindex="-1"></a>board <span class="sc">%&gt;%</span> </span>
+<span id="cb24-506"><a href="#cb24-506" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pin_write</span>(final_full_seed, <span class="at">name =</span> <span class="st">"final_full_seed"</span>)</span>
+<span id="cb24-507"><a href="#cb24-507" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-508"><a href="#cb24-508" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

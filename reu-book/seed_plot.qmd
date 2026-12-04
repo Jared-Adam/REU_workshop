@@ -66,12 +66,12 @@ Since we did not explicity say what type of plot we wanted, no data are present.
 
 #### Type of plot {.unnumbered}
 
-We will now add a geom_point argument to create a scatter plot. 
+We will now add a geom_point() argument to create a scatter plot. 
 
 
 ::: {.callout-important}
 
-Using ggplot is similar to when we clean data where we can link multiple commands at once. However, instead of using the pipe operator, we now use a plus [+] sign.
+Using ggplot is similar to dplyr when we clean data becuase we can link multiple commands at once. However, instead of using the pipe operator, we now use a plus "+" sign.
 
 :::
 
@@ -103,7 +103,7 @@ Let's add a line of best fit to our plot.
 
 #### Theme changes {.unnumbered}
 
-At this point, I am pleased with the general layout. Let's start to look at other changes we can make to clean this plot up. I will start by adding an pre-defined black and white theme using theme_bw(). 
+At this point, I am pleased with the general layout. Let's start to look at other changes we can make to clean this plot up. I will start by adding a pre-defined black and white theme using theme_bw(). 
 
 ```{r}
   ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
@@ -131,7 +131,7 @@ Now I will change axes titles and add a plot title using labs().
 
 #### Text size {.unnumbered}
 
-I will now increase the size of the text on the axes and ticks using theme(). 
+I will now increase the size of the text on the axes and ticks using theme() and element_text(). 
 
 ```{r}
   ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
@@ -149,7 +149,7 @@ I will now increase the size of the text on the axes and ticks using theme().
 
 #### Grid line removal {.unnumbered}
 
-Personally, I do not like the grid lines in the background, so I will not remove those. 
+Personally, I do not like the grid lines in the background, so I will not remove those using element_blank(). 
 
 ```{r}
   ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
@@ -169,7 +169,7 @@ Personally, I do not like the grid lines in the background, so I will not remove
 
 #### Tick mark size {.unnumbered}
 
-As I look at this plot, I noticed the tick marks are disproportionately small relative to the text, so let's make those larger. 
+As I look at this plot, I noticed the tick marks are disproportionately small relative to the text, so let's make those longer using unit(). 
 
 ```{r}
   ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
@@ -190,7 +190,7 @@ As I look at this plot, I noticed the tick marks are disproportionately small re
 
 #### Axis breaks {.unnumbered}
 
-Great. The last change I will make is manually setting my x and y axis limits and breaks. Since my y axis should be all whole numbers in this plot, I will start but setting that range from 0-10. Next, I will change the x-axis limits so the first points are not floating above blank space. 
+Great. The last change I will make is manually setting my x and y axis limits and breaks. Since my y axis should be all whole numbers in this plot, I will start but setting that range from 0-10. Next, I will change the x-axis limits so the first points are not floating above blank space. This will be done using scale_x_continous() and scale_y_continuous() and seq().
 
 ```{r}
   ggplot(final_full_seed, aes(x = el_m, y = predation_dish))+
@@ -238,7 +238,7 @@ So, I have succesfully set the breaks, but now my axes are not decsriptive. My y
 
 Now that we have seen how a ggplot is made, let's investigate our other two data sets. 
 
-What happens when we plot ungrouped data? Because we have no grouping variables, we are quite limited on plotting. However, these values may be important to report in table.
+What happens when we plot ungrouped data? Since we have no grouping variables, we are quite limited on plotting. However, these values may be important to report in table.
 
 ```{r}
 ggplot(overall_summary, aes(x = mean_dish, y = mean_stick))+
@@ -250,7 +250,7 @@ ggplot(overall_summary, aes(x = mean_dish, y = mean_stick))+
 
 ### Grouping variable {.unnumbered}
 
-In the next two figures, I will plot the mean predation from the dishes, change the point color for band, and add error bars of our standard deviation around each point. 
+In the next two figures, I will plot the mean predation for dishes and sticks, change the point color for band, and add error bars of our standard deviation around each point. 
 
 ```{r}
   ggplot(band_summary, aes(x = elevation, y = mean_dish))+
@@ -292,7 +292,7 @@ In the next two figures, I will plot the mean predation from the dishes, change 
 
 ### One more dataframe manipulation {.unnumbered}
 
-These plots are great, but I really watnt to see dish and stick predation on the same plot, but my dataframe is currently not set up to accomplish this. So, let's change that!
+These plots are great, but I really want to see dish and stick predation on the same plot, but my dataframe is currently not set up to accomplish this. So, let's change that!
 
 The goal of this code is to put all of the values I want to plot in the same column while retaining the band and elevation information. To do this, I define the columns I want to manipulate, assign their values to a new column 'value' and name that column 'name'.
 
